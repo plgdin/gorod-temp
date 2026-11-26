@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
         <div className="footer__logo-header">
           <div className="footer__logo-brand">
             <img
-              src="/images/gorod-marine-white.png"
+              src="/images/gorod-marine-white.webp"
               alt="Gorod International Agency"
               className="footer__logo-img"
             />
@@ -98,9 +98,9 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
               <div className="footer__contact-links">
-                <a href="tel:+919480512223" className="footer__contact-link">
+                <a href="tel:04713191914" className="footer__contact-link">
                   <Phone size={14} className="footer__contact-link-icon" />
-                  <span>+91 9480512223</span>
+                  <span>0471-3191914</span>
                 </a>
                 <a href="mailto:info@gorodagency.com" className="footer__contact-link">
                   <Mail size={14} className="footer__contact-link-icon" />

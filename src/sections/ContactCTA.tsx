@@ -114,8 +114,8 @@ export const ContactCTA: React.FC = () => {
 
               {/* Bottom Direct Contacts */}
               <div className="contact-card__links">
-                <a href="tel:+919480512223" className="contact-link --office-link">
-                  <Phone size={14} /> <span>+91 9480512223</span>
+                <a href="tel:04713191914" className="contact-link --office-link">
+                  <Phone size={14} /> <span>0471-3191914</span>
                 </a>
                 <a href="mailto:info@gorodagency.com" className="contact-link --office-link">
                   <Mail size={14} /> <span>info@gorodagency.com</span>
@@ -168,8 +168,8 @@ export const ContactCTA: React.FC = () => {
 
               {/* Bottom Direct Contacts */}
               <div className="contact-card__links">
-                <a href="tel:+919480512223" className="contact-link --desk-link">
-                  <Phone size={14} /> <span>+91 9480512223</span>
+                <a href="tel:04713191914" className="contact-link --desk-link">
+                  <Phone size={14} /> <span>0471-3191914</span>
                 </a>
                 <a href="mailto:info@gorodagency.com" className="contact-link --desk-link">
                   <Mail size={14} /> <span>info@gorodagency.com</span>

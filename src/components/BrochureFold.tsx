@@ -65,7 +65,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Port agency',
     category: 'PORT AGENCY',
     icon: Anchor,
-    image: '/images/panel3-port-agency.jpg',
+    image: '/images/panel3-port-agency.webp',
     topPhraseLine1: 'EFFICIENCY',
     topPhraseLine2: 'IN EVERY CALL.',
     headline: 'End-to-end support for smooth port calls.',
@@ -100,7 +100,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Crew & welfare',
     category: 'CREW & WELFARE',
     icon: Users,
-    image: '/images/case-6.jpg',
+    image: '/images/case-6.webp',
     topPhraseLine1: 'PEOPLE FIRST',
     topPhraseLine2: 'IN EVERY BERTH.',
     headline: 'Dedicated shore-side care for seafarers.',
@@ -135,7 +135,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Cargo operations',
     category: 'CARGO OPERATIONS',
     icon: Package,
-    image: '/images/case-1.jpg',
+    image: '/images/case-1.webp',
     topPhraseLine1: 'PRECISION',
     topPhraseLine2: 'AT THE TERMINAL.',
     headline: 'Active coordination ship-to-shore.',
@@ -170,7 +170,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Vessel support',
     category: 'VESSEL SUPPORT',
     icon: Ship,
-    image: '/images/case-4.jpg',
+    image: '/images/case-4.webp',
     topPhraseLine1: 'EVERY DETAIL',
     topPhraseLine2: 'COVERED 24/7.',
     headline: 'Husbandry and provisions on demand.',
@@ -205,7 +205,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Documentation & liaison',
     category: 'DOCUMENTATION & LIAISON',
     icon: FileText,
-    image: '/images/case-3.jpg',
+    image: '/images/case-3.webp',
     topPhraseLine1: 'COMPLIANCE',
     topPhraseLine2: 'WITHOUT DELAY.',
     headline: 'Rigorous compliance across every jurisdiction.',
@@ -240,7 +240,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Bunkering',
     category: 'BUNKERING & FUELS',
     icon: Droplets,
-    image: '/images/case-5.jpg',
+    image: '/images/case-5.webp',
     topPhraseLine1: 'FUELING',
     topPhraseLine2: 'GLOBAL VOYAGES.',
     headline: 'Audited marine refueling operations.',
@@ -275,7 +275,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Technical assistance',
     category: 'TECHNICAL ASSISTANCE',
     icon: Wrench,
-    image: '/images/case-7.jpg',
+    image: '/images/case-7.webp',
     topPhraseLine1: 'FAST REPAIR',
     topPhraseLine2: 'INTERVENTION.',
     headline: 'Class-certified technicians and divers.',
@@ -310,7 +310,7 @@ const SERVICES: ServiceItem[] = [
     title: 'Sustainability support',
     category: 'SUSTAINABILITY SUPPORT',
     icon: Leaf,
-    image: '/images/case-8.jpg',
+    image: '/images/case-8.webp',
     topPhraseLine1: 'TOWARDS',
     topPhraseLine2: 'DECARBONIZED SEAS.',
     headline: 'Eco-compliant operations and green berths.',
@@ -629,7 +629,7 @@ export default function BrochureFold() {
             <div className="fold-brochure__sheen fold-brochure__sheen--left" aria-hidden="true" />
             <div className="inside-cover__top-brand">
               <img
-                src="/images/gorod-marine-white.png"
+                src="/images/gorod-marine-white.webp"
                 alt="Gorod Marine"
                 className="inside-cover__logo"
               />
@@ -710,7 +710,7 @@ export default function BrochureFold() {
             <div className="panel-cover__header">
               <a href="/" className="panel-cover__logo-wrap" aria-label="Gorod Marine Home">
                 <img
-                  src="/images/gorod-marine-teal.png"
+                  src="/images/gorod-marine-teal.webp"
                   alt="Gorod Marine"
                   className="panel-cover__logo-img"
                 />
@@ -887,7 +887,7 @@ export default function BrochureFold() {
             <div className="panel-cover__header">
               <a href="/" className="panel-cover__logo-wrap" aria-label="Gorod Marine Home" tabIndex={-1}>
                 <img
-                  src="/images/gorod-marine-teal.png"
+                  src="/images/gorod-marine-teal.webp"
                   alt="Gorod Marine"
                   className="panel-cover__logo-img"
                 />

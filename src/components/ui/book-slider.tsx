@@ -18,7 +18,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Port Attendance & Full Husbandry',
     description:
       'Complete representation of shipowners, charterers, and vessel operators in port. We manage inward and outward harbor clearances, pilotage bookings, tug assistance, berth prioritization, and 24/7 boarding supervision to guarantee swift, seamless turnaround without demurrage.',
-    image: '/images/case-1.jpg',
+    image: '/images/case-1.webp',
     ctaText: 'Nominate Ship Agency',
   },
   {
@@ -27,7 +27,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Certified Marine Fuel & Lubricants',
     description:
       'Full coordination and supply of marine fuels, low-sulfur distillates, and engine lubricants. We coordinate independent sampling, laboratory testing (ISO 8217), quantity gauging, and barge or pipeline bunkering with zero disruption to vessel schedules.',
-    image: '/images/case-2.jpg',
+    image: '/images/case-2.webp',
     ctaText: 'Inquire Bunker Fuels',
   },
   {
@@ -36,7 +36,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Expedited Waterway & Convoy Passage',
     description:
       'Specialized transit agency facilitating safe, expedited passages through vital international waterways and canals. We manage convoy bookings, toll disbursements, escort tugs, pilot handovers, and documentation to eliminate costly waiting times.',
-    image: '/images/case-3.jpg',
+    image: '/images/case-3.webp',
     ctaText: 'Book Canal Transit',
   },
   {
@@ -45,7 +45,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Centralized Multi-Port Fleet Management',
     description:
       'A single point of contact for regional and global fleet operations. We streamline disbursements through consolidated PDA/FDA accounting, offer standardized real-time reporting, and maintain consistent operational standards across multiple ports.',
-    image: '/images/case-4.jpg',
+    image: '/images/case-4.webp',
     ctaText: 'Connect Hub Agency',
   },
   {
@@ -54,7 +54,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Underwater Biofouling Removal & Inspection',
     description:
       'Eco-compliant underwater hull cleaning, propeller polishing, and class-approved in-water surveys (IWS). Our certified diving teams restore vessel hydrodynamic efficiency and significantly lower bunker fuel consumption with full CCTV photographic reports.',
-    image: '/images/case-5.jpg',
+    image: '/images/case-5.webp',
     ctaText: 'Schedule Hull Cleaning',
   },
   {
@@ -63,7 +63,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Comprehensive Crew & Vessel Care',
     description:
       'Attending directly to the shipmaster and maritime crew. From visa assistance and immigration clearance to airport transfers, hotel accommodations, cash to master (CTM), mail delivery, and 24/7 port-side emergency medical assistance.',
-    image: '/images/case-6.jpg',
+    image: '/images/case-6.webp',
     ctaText: 'Request Husbandry Care',
   },
   {
@@ -72,7 +72,7 @@ const servicesData: ServicePageData[] = [
     tagline: '24/7 Anchorage & Offshore Boat Transfer',
     description:
       'Fast, dependable offshore launch boats operating around the clock. We provide safe transit for crew, boarding officials, technicians, fresh stores, light spares, and documentation to vessels anchored off-port limits.',
-    image: '/images/case-7.jpg',
+    image: '/images/case-7.webp',
     ctaText: 'Order Launch Boat',
   },
   {
@@ -81,7 +81,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Correspondent & Marine Insurance Liaison',
     description:
       'Independent local assistance for Protection & Indemnity clubs and Hull & Machinery insurers. We conduct emergency damage surveys, cargo condition assessments, incident investigation, and legal coordination with absolute discretion.',
-    image: '/images/case-8.jpg',
+    image: '/images/case-8.webp',
     ctaText: 'P&I / H&M Inquiry',
   },
   {
@@ -90,7 +90,7 @@ const servicesData: ServicePageData[] = [
     tagline: 'Independent Principal Interest Safeguard',
     description:
       'Dedicated supervisory representation protecting owners and charterers when a third-party agent is appointed. We audit proforma disbursement accounts, verify cargo tallies, monitor loading rates, and protect against unfair demurrage claims.',
-    image: '/images/case-1.jpg',
+    image: '/images/case-1.webp',
     ctaText: 'Appoint Protecting Agent',
   },
 ];

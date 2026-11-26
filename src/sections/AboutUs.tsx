@@ -215,7 +215,7 @@ export const AboutUs: React.FC = () => {
             />
             <div ref={imageContainerRef} className="about-image-container">
               <img
-                src="/images/about-vessel-port.jpg"
+                src="/images/about-vessel-port.webp"
                 alt="Gorod Marine commercial container ship berthed at deep-water seaport terminal"
                 className="about-vessel-photo"
               />

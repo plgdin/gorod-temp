@@ -9,10 +9,10 @@ interface SectionSlice {
 
 // 4 high-resolution 1920x1080 background sections
 const SECTIONS: SectionSlice[] = [
-  { id: 1, base: '/images/sections1.png', hd: '/images/sections1.webp' },
-  { id: 2, base: '/images/sections2.png', hd: '/images/sections2.webp' },
-  { id: 3, base: '/images/sections3.png', hd: '/images/sections3.webp' },
-  { id: 4, base: '/images/sections4.png', hd: '/images/sections4.webp' },
+  { id: 1, base: '/images/sections1.webp', hd: '/images/sections1.webp' },
+  { id: 2, base: '/images/sections2.webp', hd: '/images/sections2.webp' },
+  { id: 3, base: '/images/sections3.webp', hd: '/images/sections3.webp' },
+  { id: 4, base: '/images/sections4.webp', hd: '/images/sections4.webp' },
 ];
 
 const RAW_W = 1920;

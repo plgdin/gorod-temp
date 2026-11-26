@@ -113,7 +113,7 @@
 /* Cover styling on the reverse of the right fold (visible when folded over middle panel) */
 .fold-brochure__face--reverse.panel-content-cover {
   background-color: #071820;
-  background-image: url('/images/panel1-background.jpg');
+  background-image: url('/images/panel1-background.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -134,7 +134,7 @@
 .panel-content-inside {
   position: relative;
   background-color: #062329;
-  background-image: url('/images/panel1-carrier-bg.jpg');
+  background-image: url('/images/panel1-carrier-bg.webp');
   background-size: cover;
   background-position: right top;
   background-repeat: no-repeat;
@@ -358,7 +358,7 @@
 
 .panel-content-cover {
   background-color: #071820;
-  background-image: url('/images/panel1-background.jpg');
+  background-image: url('/images/panel1-background.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

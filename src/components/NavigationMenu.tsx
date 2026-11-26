@@ -9,10 +9,10 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { num: '01', label: 'HOME PAGE', align: 'right', preview: '/images/menu-home.jpg', href: '#' },
-  { num: '02', label: 'ABOUT US', align: 'left', preview: '/images/menu-about.jpg', href: '#about' },
-  { num: '03', label: 'OUR SERVICES', align: 'right', preview: '/images/menu-cases.jpg', href: '#services' },
-  { num: '04', label: 'CONTACT US', align: 'left', preview: '/images/menu-contact.jpg', href: '#contact' },
+  { num: '01', label: 'HOME PAGE', align: 'right', preview: '/images/menu-home.webp', href: '#' },
+  { num: '02', label: 'ABOUT US', align: 'left', preview: '/images/menu-about.webp', href: '#about' },
+  { num: '03', label: 'OUR SERVICES', align: 'right', preview: '/images/menu-cases.webp', href: '#services' },
+  { num: '04', label: 'CONTACT US', align: 'left', preview: '/images/menu-contact.webp', href: '#contact' },
 ];
 
 interface NavigationMenuProps {

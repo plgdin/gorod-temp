@@ -88,13 +88,13 @@ export const StarkPortal: React.FC = () => {
 
         <div className="horizontal-scroll-images__pinned-sect-images">
           <div ref={img0Ref} className="horizontal-scroll-images__pinned-sect-img portal --img-0">
-            <img src="/images/portal-1.png" alt="Gorod Portal 1" loading="lazy" />
+            <img src="/images/portal-1.webp" alt="Gorod Portal 1" loading="lazy" />
           </div>
           <div ref={img1Ref} className="horizontal-scroll-images__pinned-sect-img portal --img-1">
-            <img src="/images/portal-2.png" alt="Gorod Portal 2" loading="lazy" />
+            <img src="/images/portal-2.webp" alt="Gorod Portal 2" loading="lazy" />
           </div>
           <div ref={img2Ref} className="horizontal-scroll-images__pinned-sect-img portal --img-2">
-            <img src="/images/portal-3.jpg" alt="Gorod Portal 3" loading="lazy" />
+            <img src="/images/portal-3.webp" alt="Gorod Portal 3" loading="lazy" />
           </div>
         </div>
       </div>

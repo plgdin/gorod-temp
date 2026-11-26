@@ -48,7 +48,7 @@ export const Partners: React.FC = () => {
         <div className="partners__wrap">
           <div className="partners__img">
             <img
-              src="/images/partners.jpg"
+              src="/images/partners.webp"
               alt="Neptune Lines ro-ro vessel"
               loading="lazy"
             />

@@ -17,7 +17,7 @@ interface CaseItem {
 const cases: CaseItem[] = [
   {
     title: 'Neptune Odyssey under was discharged with the record speed',
-    img: '/images/case-1.jpg',
+    img: '/images/case-1.webp',
     href: '#cases',
     xPercent: -28,
     yPercent: 4,
@@ -26,7 +26,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Bon voyage Zhen Hua 33',
-    img: '/images/case-2.jpg',
+    img: '/images/case-2.webp',
     href: '#cases',
     xPercent: 12,
     yPercent: -16,
@@ -35,7 +35,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Neptune Lines Shipping and Managing Enterprises S.A.',
-    img: '/images/case-3.jpg',
+    img: '/images/case-3.webp',
     href: '#cases',
     xPercent: -32,
     yPercent: -24,
@@ -44,7 +44,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Grand opening ceremony!',
-    img: '/images/case-4.jpg',
+    img: '/images/case-4.webp',
     href: '#cases',
     xPercent: 18,
     yPercent: 10,
@@ -53,7 +53,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Kherson port, Ukraine',
-    img: '/images/case-5.jpg',
+    img: '/images/case-5.webp',
     href: '#cases',
     xPercent: -22,
     yPercent: 16,
@@ -62,7 +62,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Nika-Tera terminal',
-    img: '/images/case-6.jpg',
+    img: '/images/case-6.webp',
     href: '#cases',
     xPercent: 20,
     yPercent: -18,
@@ -71,7 +71,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'The first shipment of meal to China ever',
-    img: '/images/case-7.jpg',
+    img: '/images/case-7.webp',
     href: '#cases',
     xPercent: -30,
     yPercent: -6,
@@ -80,7 +80,7 @@ const cases: CaseItem[] = [
   },
   {
     title: 'Neptune terminal (Pivdennyi port)',
-    img: '/images/case-8.jpg',
+    img: '/images/case-8.webp',
     href: '#cases',
     xPercent: 14,
     yPercent: 14,

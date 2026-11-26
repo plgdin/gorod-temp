@@ -2148,7 +2148,7 @@ button {
 /* --- PANEL 1: BRAND / COVER --- */
 .tri-panel--cover {
   background-color: #05262e;
-  background-image: url('/images/panel1-background.jpg');
+  background-image: url('/images/panel1-background.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -2724,7 +2724,7 @@ button {
   width: 100%;
   min-height: 440px;
   background-color: #071820;
-  background-image: url('/images/background.png');
+  background-image: url('/images/background.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2826,7 +2826,7 @@ button {
 .contact-body {
   padding: clamp(40px, 5vw, 64px) clamp(20px, 4.5vw, 64px) clamp(64px, 7vw, 96px);
   background-color: #071820;
-  background-image: url('/images/background.png');
+  background-image: url('/images/background.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

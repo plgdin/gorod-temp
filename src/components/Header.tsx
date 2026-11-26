@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="header__logo">
           <a href="/" className="logo --pc" aria-label="Gorod Marine">
             <img
-              src="/images/gorod-marine-white.png"
+              src="/images/gorod-marine-white.webp"
               alt="Gorod Marine"
               className="logo-img logo-img--white"
             />
