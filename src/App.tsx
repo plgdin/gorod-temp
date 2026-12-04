@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './styles/globals.css';
 import { Header } from './components/Header';
 import { NavigationMenu } from './components/NavigationMenu';
 import { Hero } from './sections/Hero';
@@ -9,7 +10,6 @@ import { AboutUs } from './sections/AboutUs';
 import { Services } from './sections/Services';
 import { Footer } from './sections/Footer';
 import { OceanBackground } from './components/OceanBackground';
-import './styles/globals.css';
 
 gsap.registerPlugin(ScrollTrigger);
 

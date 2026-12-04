@@ -1,9 +1,9 @@
 import React from 'react';
 
-const HEAD_OFFICE_ADDRESS = 'TC 95/238 (13), Anamugham, Poonthi Road, Anayara, Trivandrum, Kerala 695029';
+const REGIONAL_OFFICE_ADDRESS = 'Seaport-Airport Road, Thiruvallam, Thiruvananthapuram, Kerala 695527';
 
 export const PortMap: React.FC = () => {
-  const query = HEAD_OFFICE_ADDRESS;
+  const query = REGIONAL_OFFICE_ADDRESS;
 
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
     query
@@ -13,7 +13,7 @@ export const PortMap: React.FC = () => {
     <div className="port-map-embed">
       <div className="port-map-embed__canvas">
         <iframe
-          title="Google Maps Location"
+          title="Gorod Marine Regional Office Location"
           src={mapSrc}
           width="100%"
           height="100%"

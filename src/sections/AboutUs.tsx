@@ -15,21 +15,21 @@ interface StatItem {
 
 const STATS: StatItem[] = [
   {
-    value: '12+',
-    label: 'YEARS OF SERVICE',
+    value: '20+',
+    label: 'YEARS OF EXPERIENCE',
     desc: 'Proven operational pedigree',
     icon: ShieldCheck,
   },
   {
-    value: '2,500+',
+    value: '1,000+',
     label: 'VESSELS ATTENDED',
     desc: 'Tankers, bulkers & container carriers',
     icon: Ship,
   },
   {
-    value: '14+',
+    value: '10+',
     label: 'PORTS COVERED',
-    desc: 'Black Sea & Danube deep-water ports',
+    desc: 'Indian Ports',
     icon: Anchor,
   },
   {
@@ -119,7 +119,7 @@ export const AboutUs: React.FC = () => {
 
     const duration = 1600;
     const startTime = performance.now();
-    const targets = [12, 2500, 14];
+    const targets = [20, 1000, 10];
 
     const step = (now: number) => {
       const elapsed = now - startTime;
@@ -167,7 +167,9 @@ export const AboutUs: React.FC = () => {
         <div className="about-top-grid">
           {/* Left Narrative Column */}
           <div className="about-narrative-col">
-            <span className="about-eyebrow-tag about-anim-fade">ABOUT GOROD</span>
+            <div className="about-eyebrow-tag about-anim-fade">
+              <span>01 / ABOUT GOROD MARINE</span>
+            </div>
 
             <h2 className="about-main-headline about-anim-fade">
               Connecting<br />

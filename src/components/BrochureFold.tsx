@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,7 +11,6 @@ import {
   FileText,
   Droplets,
   Wrench,
-  Leaf,
   ChevronRight,
   ShieldCheck,
   Clock,
@@ -24,15 +23,10 @@ import {
   Trash2,
   FileSignature,
   Receipt,
-  ShieldAlert,
   Gauge,
   Cpu,
   LifeBuoy,
-  Zap,
-  Waves,
-  Globe,
   MapPin,
-  Award,
 } from 'lucide-react';
 import './BrochureFold.css';
 
@@ -123,8 +117,8 @@ const SERVICES: ServiceItem[] = [
         icon: HeartPulse,
       },
       {
-        title: 'Hotel & lodging',
-        desc: 'Comfortable accommodations and transit lounges for relief crew.',
+        title: 'Hotel & accommodation',
+        desc: 'Comfortable crew accommodation and transit lounges for relief personnel.',
         icon: Building2,
       },
     ],
@@ -194,7 +188,7 @@ const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Launch services',
-        desc: 'Dependable offshore boat support for technicians and crew 24/7.',
+        desc: 'Dependable offshore boat support for Class Surveyors, Bunker Surveyors, technicians, and crew 24/7.',
         icon: Anchor,
       },
     ],
@@ -248,19 +242,19 @@ const SERVICES: ServiceItem[] = [
       'Coordinating audited bunker barges, sampling verification, ISO 8217 quality checks, and minimal waiting times for offshore fuel deliveries.',
     capabilities: [
       {
-        title: 'Quality testing',
-        desc: 'Strict compliance with MARPOL Annex VI and fuel sulfur limits.',
-        icon: Droplets,
-      },
-      {
-        title: 'Barge scheduling',
-        desc: 'Direct alignment with local bunker suppliers to prevent delays.',
+        title: 'Barge coordination',
+        desc: 'Coordinating bunker barge movements, berth windows, and offshore transfer schedules.',
         icon: Ship,
       },
       {
-        title: 'Safety attendance',
-        desc: 'Agency attendance during bunker connection and sampling.',
-        icon: ShieldAlert,
+        title: 'Surveyor coordination',
+        desc: 'Arranging independent bunker surveyors for quantity gauging and sampling attendance.',
+        icon: Compass,
+      },
+      {
+        title: 'Stem & supply liaison',
+        desc: 'Direct alignment with local bunker suppliers to minimize waiting delays.',
+        icon: Droplets,
       },
       {
         title: 'Lube oil delivery',
@@ -305,37 +299,37 @@ const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'sustainability',
+    id: 'maritime-technology',
     number: '08',
-    title: 'Sustainability support',
-    category: 'SUSTAINABILITY SUPPORT',
-    icon: Leaf,
+    title: 'Maritime technology',
+    category: 'MARITIME TECHNOLOGY',
+    icon: Cpu,
     image: '/images/case-8.webp',
-    topPhraseLine1: 'TOWARDS',
-    topPhraseLine2: 'DECARBONIZED SEAS.',
-    headline: 'Eco-compliant operations and green berths.',
+    topPhraseLine1: 'DIGITAL',
+    topPhraseLine2: 'PORT PRECISION.',
+    headline: 'Smart systems for modern vessel operations.',
     description:
-      'Facilitating cold ironing shore power, bio-fouling hull grooming with residue capture, ballast water compliance, and low-carbon operational advisories.',
+      'Streamlining port call workflows through electronic filings, real-time movement tracking, transparent digital PDAs, and onboard technical support.',
     capabilities: [
       {
-        title: 'Shore power (OPS)',
-        desc: 'High-voltage cold ironing hookups for zero berth emissions.',
-        icon: Zap,
+        title: 'Digital port reporting',
+        desc: 'Real-time vessel movement logs and milestone alerts for principals.',
+        icon: Radio,
       },
       {
-        title: 'Ballast compliance',
-        desc: 'BWM convention guidance, sampling, and treatment advisory.',
-        icon: Waves,
+        title: 'Electronic filings',
+        desc: 'Automated EDI customs manifests, e-clearances, and digital port docs.',
+        icon: FileSignature,
       },
       {
-        title: 'Clean hull capture',
-        desc: 'Eco-friendly hull grooming with diverless residue collection.',
-        icon: Leaf,
+        title: 'Smart PDA tracking',
+        desc: 'Transparent digital disbursement accounting with live cost visibility.',
+        icon: Receipt,
       },
       {
-        title: 'Emissions tracking',
-        desc: 'Scope 3 carbon metrics and voyage fuel efficiency reports.',
-        icon: Gauge,
+        title: 'Navigation & comms',
+        desc: 'Shore coordination for bridge electronics, satellite comms, and diagnostics.',
+        icon: Cpu,
       },
     ],
   },
@@ -344,19 +338,33 @@ const SERVICES: ServiceItem[] = [
 
 
 export default function BrochureFold() {
-  const [fold, setFold] = useState<0 | 1 | 2>(0);
-  const [closing, setClosing] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [mobileTab, setMobileTab] = useState<'about' | 'services' | 'details'>('services');
+  const [step, setStep] = useState<0 | 2>(0);
   const [foldState] = useState<'idle' | 'folding-in' | 'folding-out'>('idle');
   const [fadeState, setFadeState] = useState<'visible' | 'fading-out' | 'fading-in'>('visible');
   const sectionRef = useRef<HTMLElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
   const foldTimer1Ref = useRef<number | null>(null);
   const foldTimer2Ref = useRef<number | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
 
   const currentService = SERVICES[selectedIndex] || SERVICES[0];
   const CurrentIcon = currentService.icon;
+
+  const openBrochure = () => {
+    const stage = sectionRef.current?.querySelector<HTMLElement>('.fold-brochure');
+    const left = sectionRef.current?.querySelector<HTMLElement>('.fold-brochure__panel--left');
+    const right = sectionRef.current?.querySelector<HTMLElement>('.fold-brochure__panel--right');
+    if (tlRef.current) {
+      if (stage) stage.classList.add('is-scroll-scrubbed');
+      if (left) left.style.transition = 'none';
+      if (right) right.style.transition = 'none';
+      tlRef.current.play();
+      return;
+    }
+    setStep(2);
+  };
 
   // Preload service images into browser cache so reveals and flips never drop frames decoding
   useEffect(() => {
@@ -365,17 +373,6 @@ export default function BrochureFold() {
       img.src = s.image;
     });
   }, []);
-
-  // Handle closing transition timeout for fallback
-  useEffect(() => {
-    if (!closing) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timeout = window.setTimeout(
-      () => setClosing(false),
-      reducedMotion ? 0 : 2800
-    );
-    return () => window.clearTimeout(timeout);
-  }, [closing]);
 
   // SCROLL-DRIVEN SCRUBBED UNFOLD (Desktop >= 1024px) & CLEAN RESPONSIVE FALLBACK
   useIsomorphicLayoutEffect(() => {
@@ -394,8 +391,8 @@ export default function BrochureFold() {
 
     const mm = gsap.matchMedia();
 
-    // DESKTOP: Auto Unfold as soon as user scrolls to the section
-    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    // DESKTOP: Auto Unfold on scroll (when brochure enters view) or click
+    mm.add('(min-width: 1024px)', () => {
       stage.classList.add('is-scroll-scrubbed');
 
       // Clear transition during intro to prevent CSS lag/fighting
@@ -414,21 +411,21 @@ export default function BrochureFold() {
       if (hint) gsap.set(hint, { y: -(STAGE_H / 2) * (1 - fit()) });
 
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 75%',
-          once: true,
-          invalidateOnRefresh: true,
-          onRefresh: () => {
-            if (hint) gsap.set(hint, { y: -(STAGE_H / 2) * (1 - fit()) });
-          },
-        },
+        paused: true,
         onComplete: () => {
+          setStep(2);
+          stage.classList.remove('is-scroll-scrubbed');
+          left.style.transition = '';
+          right.style.transition = '';
+        },
+        onReverseComplete: () => {
+          setStep(0);
           stage.classList.remove('is-scroll-scrubbed');
           left.style.transition = '';
           right.style.transition = '';
         },
       });
+      tlRef.current = tl;
 
       // 1. Stage scale up with dynamic viewport fit + contact shadow expansion
       tl.fromTo(
@@ -490,10 +487,56 @@ export default function BrochureFold() {
           0.80
         );
       }
+
+      const playUnfold = () => {
+        stage.classList.add('is-scroll-scrubbed');
+        left.style.transition = 'none';
+        right.style.transition = 'none';
+        tl.play();
+      };
+
+      const closeFold = () => {
+        stage.classList.add('is-scroll-scrubbed');
+        left.style.transition = 'none';
+        right.style.transition = 'none';
+        tl.reverse();
+      };
+
+      const st = ScrollTrigger.create({
+        trigger: stage,
+        start: 'top 65%',
+        end: 'bottom 28%',
+        invalidateOnRefresh: true,
+        onEnter: playUnfold,
+        onLeave: closeFold,
+        onEnterBack: playUnfold,
+        onLeaveBack: closeFold,
+        onRefresh: () => {
+          if (hint) gsap.set(hint, { y: -(STAGE_H / 2) * (1 - fit()) });
+        },
+      });
+
+      const handleLoad = () => ScrollTrigger.refresh();
+      window.addEventListener('load', handleLoad);
+
+      const rect = stage.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.65 && rect.bottom >= window.innerHeight * 0.28) {
+        playUnfold();
+      }
+
+      return () => {
+        window.removeEventListener('load', handleLoad);
+        st.kill();
+        tl.kill();
+        if (tlRef.current === tl) {
+          tlRef.current = null;
+        }
+      };
     });
 
-    // MOBILE / REDUCED MOTION: Clean fallback without pinning
-    mm.add('(max-width: 1023px), (prefers-reduced-motion: reduce)', () => {
+    // MOBILE (< 1024px): Clean fallback without 3D transforms
+    mm.add('(max-width: 1023px)', () => {
+      tlRef.current = null;
       stage.classList.remove('is-scroll-scrubbed');
       left.style.transition = '';
       right.style.transition = '';
@@ -540,31 +583,6 @@ export default function BrochureFold() {
     }, 270);
   };
 
-  const handleClick = useCallback((e: React.MouseEvent) => {
-    const target = e.target as HTMLElement;
-    if (
-      target.closest('.selector-item') ||
-      target.closest('.details-cta-btn') ||
-      target.closest('.panel-cover__logo-wrap') ||
-      target.closest('.mobile-tab-btn') ||
-      target.closest('a')
-    ) {
-      return;
-    }
-
-    // Only active if fallback manual step mode is engaged
-    if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
-      return;
-    }
-
-    if (fold === 2) {
-      setClosing(true);
-      setFold(0);
-    } else {
-      setFold((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
-    }
-  }, [fold]);
-
   return (
     <section
       ref={sectionRef}
@@ -580,7 +598,7 @@ export default function BrochureFold() {
           className={`mobile-tab-btn ${mobileTab === 'about' ? '--active' : ''}`}
           onClick={() => setMobileTab('about')}
         >
-          01. About Us
+          01. Overview
         </button>
         <button
           type="button"
@@ -603,12 +621,12 @@ export default function BrochureFold() {
       </div>
 
       <div
-        className={`fold-brochure fold-brochure--step-${fold}${
-          closing ? ' fold-brochure--closing' : ''
-        }`}
-        onClick={handleClick}
+        className={`fold-brochure fold-brochure--step-${step}`}
         role="region"
         aria-label="Interactive brochure"
+        onClick={() => {
+          if (step === 0) openBrochure();
+        }}
       >
         {/* Dynamic ground contact shadow */}
         <div className="fold-brochure__shadow" aria-hidden="true" />
@@ -635,7 +653,7 @@ export default function BrochureFold() {
               />
             </div>
             <div className="inside-cover__eyebrow">
-              <span className="inside-cover__eyebrow-text">ABOUT US</span>
+              <span className="inside-cover__eyebrow-text">OUR PROMISE</span>
               <span className="inside-cover__eyebrow-line" />
             </div>
 
@@ -646,37 +664,37 @@ export default function BrochureFold() {
                 on shore.
               </h3>
               <p className="inside-cover__desc">
-                Gorod Marine delivers comprehensive port agency and vessel husbandry services across major ports, ensuring every call is safe, compliant, and efficient.
+                Gorod Marine delivers comprehensive port agency and vessel husbandry services, ensuring every port call is safe, compliant, and efficient.
               </p>
             </div>
 
             <div className="inside-cover__stats">
               <div className="inside-stat">
-                <Globe size={26} strokeWidth={2} className="inside-stat__icon" />
+                <Compass size={24} strokeWidth={2} className="inside-stat__icon" />
                 <div className="inside-stat__info">
-                  <span className="inside-stat__value">15+</span>
-                  <span className="inside-stat__label">Ports Covered</span>
+                  <span className="inside-stat__value">360°</span>
+                  <span className="inside-stat__label">Turnaround Care</span>
                 </div>
               </div>
               <div className="inside-stat">
-                <Anchor size={26} strokeWidth={2} className="inside-stat__icon" />
+                <Receipt size={24} strokeWidth={2} className="inside-stat__icon" />
                 <div className="inside-stat__info">
-                  <span className="inside-stat__value">500+</span>
-                  <span className="inside-stat__label">Vessel Calls / Year</span>
+                  <span className="inside-stat__value">100%</span>
+                  <span className="inside-stat__label">Transparent PDAs</span>
                 </div>
               </div>
               <div className="inside-stat">
-                <Clock size={26} strokeWidth={2} className="inside-stat__icon" />
-                <div className="inside-stat__info">
-                  <span className="inside-stat__value">24/7</span>
-                  <span className="inside-stat__label">Shore Attendance</span>
-                </div>
-              </div>
-              <div className="inside-stat">
-                <ShieldCheck size={26} strokeWidth={2} className="inside-stat__icon" />
+                <ShieldCheck size={24} strokeWidth={2} className="inside-stat__icon" />
                 <div className="inside-stat__info">
                   <span className="inside-stat__value">ISO</span>
-                  <span className="inside-stat__label">Certified Operations</span>
+                  <span className="inside-stat__label">Quality Standards</span>
+                </div>
+              </div>
+              <div className="inside-stat">
+                <FileCheck size={24} strokeWidth={2} className="inside-stat__icon" />
+                <div className="inside-stat__info">
+                  <span className="inside-stat__value">EDI</span>
+                  <span className="inside-stat__label">Digital Filings</span>
                 </div>
               </div>
             </div>
@@ -684,12 +702,12 @@ export default function BrochureFold() {
             <div className="inside-cover__trust">
               <div className="inside-cover__trust-row">
                 <div className="trust-badge">
-                  <Award size={14} strokeWidth={2.2} className="trust-badge__star" />
-                  <span>FONASBA Certified</span>
-                </div>
-                <div className="trust-badge">
                   <ShieldCheck size={14} strokeWidth={2.2} className="trust-badge__star" />
                   <span>ISPS Compliant</span>
+                </div>
+                <div className="trust-badge">
+                  <Clock size={14} strokeWidth={2.2} className="trust-badge__star" />
+                  <span>24/7 Operations</span>
                 </div>
               </div>
               <div className="inside-cover__trust-row">
@@ -697,6 +715,18 @@ export default function BrochureFold() {
                   <MapPin size={14} strokeWidth={2.2} className="trust-badge__star" />
                   <span>Indian Ports Specialist</span>
                 </div>
+              </div>
+            </div>
+
+            <div className="inside-cover__quote-block">
+              <blockquote className="inside-cover__quote">
+                &ldquo;Precision on shore, confidence at sea &mdash; every port call handled like our own.&rdquo;
+              </blockquote>
+              <div className="inside-cover__hashtags">
+                <span>#GorodMarine</span>
+                <span>#PortAgency</span>
+                <span>#MaritimeIndia</span>
+                <span>#VesselHusbandry</span>
               </div>
             </div>
 
@@ -708,7 +738,18 @@ export default function BrochureFold() {
           {/* Cover Face: Brand Cover (Image 1) — Visible when folded closed! */}
           <div className="fold-brochure__face fold-brochure__face--back panel-content-cover">
             <div className="panel-cover__header">
-              <a href="/" className="panel-cover__logo-wrap" aria-label="Gorod Marine Home">
+              <a
+                href="/"
+                className="panel-cover__logo-wrap"
+                aria-label="Gorod Marine Home"
+                onClick={(e) => {
+                  if (step === 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openBrochure();
+                  }
+                }}
+              >
                 <img
                   src="/images/gorod-marine-teal.webp"
                   alt="Gorod Marine"
@@ -848,6 +889,13 @@ export default function BrochureFold() {
 
               {/* Details Body */}
               <div className="details-body">
+                <button
+                  type="button"
+                  className="mobile-back-services-btn"
+                  onClick={() => setMobileTab('services')}
+                >
+                  ← All Services
+                </button>
                 <div className="details-badge">
                   <CurrentIcon size={18} strokeWidth={2.2} className="details-badge__icon" />
                   <span className="details-badge__text">{currentService.category}</span>
@@ -918,6 +966,16 @@ export default function BrochureFold() {
           </div>
         </div>
       </div>
+
+      {step === 0 && (
+        <button
+          type="button"
+          className="fold-brochure__hint"
+          onClick={openBrochure}
+        >
+          Click to open services brochure
+        </button>
+      )}
     </section>
   );
 }

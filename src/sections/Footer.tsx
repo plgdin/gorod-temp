@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { Calendar, CheckCircle2, ArrowRight, MapPin, Phone, Mail } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Calendar, CheckCircle2, ArrowRight, MapPin, Phone, Mail, Compass } from 'lucide-react';
 import { CustomDropdown } from '../components/ui/CustomDropdown';
 import { PortMap } from '../components/PortMap';
 
 const portOptions = [
+  { value: 'Vizhinjam / Trivandrum', label: 'Vizhinjam / Trivandrum' },
   { value: 'Mumbai / JNPT', label: 'Mumbai / JNPT' },
   { value: 'Cochin', label: 'Cochin' },
-  { value: 'Vizhinjam / Trivandrum', label: 'Vizhinjam / Trivandrum' },
   { value: 'Chennai', label: 'Chennai' },
   { value: 'Visakhapatnam', label: 'Visakhapatnam' },
   { value: 'Mundra', label: 'Mundra' },
@@ -30,15 +30,31 @@ const serviceOptions = [
 ];
 
 export const Footer: React.FC = () => {
+  const etaInputRef = useRef<HTMLInputElement>(null);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     vessel: '',
-    port: 'Mumbai / JNPT',
+    port: 'Vizhinjam / Trivandrum',
     service: '',
     eta: '',
     notes: '',
   });
+
+  const openEtaPicker = () => {
+    const input = etaInputRef.current;
+    if (!input) return;
+    if (typeof input.showPicker === 'function') {
+      try {
+        input.showPicker();
+        return;
+      } catch {
+        // Fall back to focus/click if showPicker is blocked by the browser
+      }
+    }
+    input.focus();
+    input.click();
+  };
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -51,7 +67,6 @@ export const Footer: React.FC = () => {
       <div className="fw-container footer__container">
         {/* Section 03 Eyebrow */}
         <div className="footer__eyebrow">
-          <span className="eyebrow-line" />
           <span>03 / CONTACT</span>
         </div>
 
@@ -68,10 +83,55 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* India Presence & Vizhinjam Hero */}
+        <div className="footer__vizhinjam-hero">
+          <div className="footer__vizhinjam-copy">
+            <div className="footer__vizhinjam-badge-row">
+              <span className="footer__vizhinjam-badge">
+                <Compass size={13} aria-hidden="true" />
+                INDIA PRESENCE • STRATEGIC OPERATIONAL BASE
+              </span>
+              <span className="footer__vizhinjam-port-tag">VIZHINJAM PORT, KERALA</span>
+            </div>
+            <h2 className="footer__vizhinjam-title">
+              Vizhinjam — A New Frontier for Maritime Services.
+            </h2>
+            <p className="footer__vizhinjam-subtitle">
+              Positioned for the next wave of offshore marine services.
+            </p>
+            <p className="footer__vizhinjam-desc">
+              Gorod Marine is building a growing presence across India&apos;s maritime landscape from our
+              operational base at Vizhinjam International Seaport, Kerala — supporting vessel operators,
+              ship owners, and stakeholders along a strategic deepwater location with responsive local coordination.
+            </p>
+          </div>
+
+          <div className="footer__vizhinjam-stats" aria-label="Vizhinjam strategic port metrics">
+            <div className="footer__vizhinjam-stat">
+              <span className="footer__vizhinjam-stat-value">10 NM</span>
+              <span className="footer__vizhinjam-stat-label">
+                From the International East–West Shipping Route Corridor
+              </span>
+            </div>
+            <div className="footer__vizhinjam-stat">
+              <span className="footer__vizhinjam-stat-value">20M+</span>
+              <span className="footer__vizhinjam-stat-label">
+                Natural deepwater characteristics, approximately
+              </span>
+            </div>
+            <div className="footer__vizhinjam-stat">
+              <span className="footer__vizhinjam-stat-value">22M</span>
+              <span className="footer__vizhinjam-stat-label">
+                Outer anchorage depth listed by Kerala Maritime Board
+              </span>
+            </div>
+          </div>
+        </div>
+
         <div className="footer__main-grid">
-          {/* Left Column: Brand (outside glass), Head Office Contacts Card, Real Map */}
+          {/* Left Column: Brand, Regional Office Contacts Card, Real Map */}
           <div className="footer__left-pane">
-            {/* Content outside the glassy box */}
+            {/* Brand Representation Card */}
             <div className="footer__brand-block">
               <div className="footer__cta-badge">MARITIME REPRESENTATION &amp; PORT OPERATIONS</div>
               <h2 className="footer__cta-headline">
@@ -80,7 +140,7 @@ export const Footer: React.FC = () => {
                 Every City.
               </h2>
               <p className="footer__brand-tagline">
-                European standards in port agency, vessel husbandry, bunkering, and 24/7 PDA coordination across commercial Indian deep-sea ports.
+                Global standards in port agency, vessel husbandry, bunkering, and 24/7 PDA coordination across commercial Indian deep-sea ports.
               </p>
             </div>
 
@@ -90,21 +150,21 @@ export const Footer: React.FC = () => {
                   <MapPin size={18} />
                 </div>
                 <div className="footer__contact-info">
-                  <h4 className="footer__contact-title">Head Office</h4>
+                  <h4 className="footer__contact-title">Regional Office</h4>
                   <p className="footer__contact-address">
-                    TC: 95/238 (13), Anamugham, Poonthi Road,<br />
-                    Anayara P.O, Trivandrum, Kerala, India - PIN: 695029
+                    508/1-8, Block No: 29, Seaport-Airport Road,<br />
+                    Thiruvallam, Thiruvananthapuram - 695527
                   </p>
                 </div>
               </div>
               <div className="footer__contact-links">
-                <a href="tel:04713191914" className="footer__contact-link">
+                <a href="tel:+04713191914" className="footer__contact-link">
                   <Phone size={14} className="footer__contact-link-icon" />
-                  <span>0471-3191914</span>
+                  <span>+0471-3191914</span>
                 </a>
-                <a href="mailto:info@gorodagency.com" className="footer__contact-link">
+                <a href="mailto:info@gorodmarine.com" className="footer__contact-link">
                   <Mail size={14} className="footer__contact-link-icon" />
-                  <span>info@gorodagency.com</span>
+                  <span>info@gorodmarine.com</span>
                 </a>
               </div>
             </div>
@@ -135,7 +195,7 @@ export const Footer: React.FC = () => {
                         name: '',
                         email: '',
                         vessel: '',
-                        port: 'Mumbai / JNPT',
+                        port: 'Vizhinjam / Trivandrum',
                         service: '',
                         eta: '',
                         notes: '',
@@ -224,14 +284,21 @@ export const Footer: React.FC = () => {
                         <label htmlFor="footer-eta" className="form-label">Estimated Date of Arrival (ETA)</label>
                         <div className="input-with-icon">
                           <input
+                            ref={etaInputRef}
                             id="footer-eta"
-                            type="text"
-                            placeholder="DD / MM / YYYY"
-                            className="form-input"
+                            type="date"
+                            className={`form-input form-input--date${formState.eta ? ' has-value' : ''}`}
                             value={formState.eta}
                             onChange={(e) => setFormState({ ...formState, eta: e.target.value })}
                           />
-                          <Calendar size={17} className="input-icon" />
+                          <button
+                            type="button"
+                            className="input-icon-btn"
+                            onClick={openEtaPicker}
+                            aria-label="Open ETA calendar picker"
+                          >
+                            <Calendar size={17} />
+                          </button>
                         </div>
                       </div>
                     </div>

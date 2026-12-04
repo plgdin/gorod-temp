@@ -9,7 +9,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   menuOpen,
-  onToggleMenu: _onToggleMenu,
+  onToggleMenu,
   isLightSection = false,
   isReady = false,
 }) => {
@@ -174,6 +174,18 @@ export const Header: React.FC<HeaderProps> = ({
             <span>Nominate Now</span>
             <span className="header__enquire-arrow">→</span>
           </a>
+          <button
+            type="button"
+            className={`header__burger ${menuOpen ? '--open' : ''}`}
+            onClick={onToggleMenu}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+              <line x1="0" y1="4" x2="24" y2="4" strokeLinecap="round" />
+              <line x1="0" y1="14" x2="24" y2="14" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
