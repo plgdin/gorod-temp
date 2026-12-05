@@ -266,8 +266,8 @@ button {
   z-index: 0;
   pointer-events: none;
   background: rgba(7, 24, 32, 0.32);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
   opacity: 0;
@@ -486,8 +486,8 @@ button {
   border-radius: 9999px;
   border: 1.5px solid rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 12px;
@@ -909,8 +909,8 @@ button {
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -922,8 +922,8 @@ button {
 .main-screen__explore:hover .main-screen__explore-circle {
   border-color: #ffffff;
   background-color: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .main-screen__explore-circle svg {
@@ -2268,8 +2268,8 @@ button {
   border-radius: 9999px;
   border: 1.5px solid rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 12px;

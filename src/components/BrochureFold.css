@@ -251,8 +251,8 @@
   gap: 11px;
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-radius: 11px;
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 4px 16px rgba(5, 30, 36, 0.08);
@@ -308,8 +308,8 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   border: 1px solid rgba(0, 104, 115, 0.22);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
