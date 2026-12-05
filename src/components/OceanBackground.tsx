@@ -147,6 +147,7 @@ export const OceanBackground: React.FC = () => {
                 className="ocean-slice-img"
                 loading="eager"
                 decoding="async"
+                fetchPriority={idx === 0 ? 'high' : 'low'}
               />
             </picture>
           </div>

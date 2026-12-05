@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
-import { Calendar, CheckCircle2, ArrowRight, MapPin, Phone, Mail, Compass } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, ArrowRight, MapPin, Phone, Mail, Compass } from 'lucide-react';
 import { CustomDropdown } from '../components/ui/CustomDropdown';
+import { DatePicker } from '../components/ui/DatePicker';
 import { PortMap } from '../components/PortMap';
 
 const portOptions = [
@@ -30,7 +31,6 @@ const serviceOptions = [
 ];
 
 export const Footer: React.FC = () => {
-  const etaInputRef = useRef<HTMLInputElement>(null);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -40,25 +40,28 @@ export const Footer: React.FC = () => {
     eta: '',
     notes: '',
   });
-
-  const openEtaPicker = () => {
-    const input = etaInputRef.current;
-    if (!input) return;
-    if (typeof input.showPicker === 'function') {
-      try {
-        input.showPicker();
-        return;
-      } catch {
-        // Fall back to focus/click if showPicker is blocked by the browser
-      }
-    }
-    input.focus();
-    input.click();
-  };
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextErrors: { name?: string; email?: string } = {};
+    if (!formState.name.trim()) {
+      nextErrors.name = 'Please enter your name or title.';
+    }
+    const emailTrimmed = formState.email.trim();
+    if (!emailTrimmed) {
+      nextErrors.email = 'Please enter your corporate email.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
     setSubmitted(true);
   };
 
@@ -91,7 +94,6 @@ export const Footer: React.FC = () => {
                 <Compass size={13} aria-hidden="true" />
                 INDIA PRESENCE • STRATEGIC OPERATIONAL BASE
               </span>
-              <span className="footer__vizhinjam-port-tag">VIZHINJAM PORT, KERALA</span>
             </div>
             <h2 className="footer__vizhinjam-title">
               Vizhinjam — A New Frontier for Maritime Services.
@@ -150,7 +152,7 @@ export const Footer: React.FC = () => {
                   <MapPin size={18} />
                 </div>
                 <div className="footer__contact-info">
-                  <h4 className="footer__contact-title">Regional Office</h4>
+                  <h3 className="footer__contact-title">Regional Office</h3>
                   <p className="footer__contact-address">
                     508/1-8, Block No: 29, Seaport-Airport Road,<br />
                     Thiruvallam, Thiruvananthapuram - 695527
@@ -207,7 +209,7 @@ export const Footer: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="agency-form">
+                <form onSubmit={handleSubmit} className="agency-form" noValidate>
                   <div className="form-header-group">
                     <div className="form-eyebrow">PORT AGENCY</div>
                     <div className="form-heading-row">
@@ -225,11 +227,21 @@ export const Footer: React.FC = () => {
                           id="footer-name"
                           type="text"
                           required
-                          placeholder="e.g. Captain James Vance"
-                          className="form-input"
+                          placeholder="e.g. Capt. Rajesh Nair"
+                          className={`form-input${errors.name ? ' form-input--error' : ''}`}
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? 'footer-name-error' : undefined}
                           value={formState.name}
-                          onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                          onChange={(e) => {
+                            setFormState({ ...formState, name: e.target.value });
+                            if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                          }}
                         />
+                        {errors.name && (
+                          <span id="footer-name-error" className="form-error-msg" role="alert">
+                            {errors.name}
+                          </span>
+                        )}
                       </div>
                       <div className="form-group">
                         <label htmlFor="footer-email" className="form-label">Corporate Email *</label>
@@ -237,11 +249,21 @@ export const Footer: React.FC = () => {
                           id="footer-email"
                           type="email"
                           required
-                          placeholder="ops@shippingcompany.com"
-                          className="form-input"
+                          placeholder="e.g. chartering@maritimeline.com"
+                          className={`form-input${errors.email ? ' form-input--error' : ''}`}
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? 'footer-email-error' : undefined}
                           value={formState.email}
-                          onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                          onChange={(e) => {
+                            setFormState({ ...formState, email: e.target.value });
+                            if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                          }}
                         />
+                        {errors.email && (
+                          <span id="footer-email-error" className="form-error-msg" role="alert">
+                            {errors.email}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -251,7 +273,7 @@ export const Footer: React.FC = () => {
                         <input
                           id="footer-vessel"
                           type="text"
-                          placeholder="e.g. M/V GOROD VOYAGER (IMO 9XXXXXX)"
+                          placeholder="e.g. M/V Malabar (IMO 9421856)"
                           className="form-input"
                           value={formState.vessel}
                           onChange={(e) => setFormState({ ...formState, vessel: e.target.value })}
@@ -282,24 +304,12 @@ export const Footer: React.FC = () => {
                       </div>
                       <div className="form-group">
                         <label htmlFor="footer-eta" className="form-label">Estimated Date of Arrival (ETA)</label>
-                        <div className="input-with-icon">
-                          <input
-                            ref={etaInputRef}
-                            id="footer-eta"
-                            type="date"
-                            className={`form-input form-input--date${formState.eta ? ' has-value' : ''}`}
-                            value={formState.eta}
-                            onChange={(e) => setFormState({ ...formState, eta: e.target.value })}
-                          />
-                          <button
-                            type="button"
-                            className="input-icon-btn"
-                            onClick={openEtaPicker}
-                            aria-label="Open ETA calendar picker"
-                          >
-                            <Calendar size={17} />
-                          </button>
-                        </div>
+                        <DatePicker
+                          id="footer-eta"
+                          value={formState.eta}
+                          onChange={(val) => setFormState({ ...formState, eta: val })}
+                          placeholder="dd-mm-yyyy"
+                        />
                       </div>
                     </div>
 

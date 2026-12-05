@@ -220,6 +220,8 @@ export const AboutUs: React.FC = () => {
                 src="/images/about-vessel-port.webp"
                 alt="Gorod Marine commercial container ship berthed at deep-water seaport terminal"
                 className="about-vessel-photo"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

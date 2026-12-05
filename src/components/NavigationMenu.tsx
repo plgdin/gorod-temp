@@ -52,6 +52,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose 
             <a
               href={item.href}
               className="nav-overlay__link"
+              tabIndex={isOpen ? 0 : -1}
               onClick={() => onClose()}
             >
               {item.label}

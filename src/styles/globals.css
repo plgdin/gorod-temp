@@ -33,6 +33,18 @@ body {
   min-height: 100vh;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ======================================================
    DYNAMIC OCEAN PARALLAX BACKGROUND
    Continuously moves with scroll, landing at port in footer
@@ -238,28 +250,42 @@ button {
   justify-content: space-between;
   height: 90px;
   background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   padding: 0 clamp(24px, 4.5vw, 64px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom-left-radius: 24px;
   border-bottom-right-radius: 24px;
   overflow: hidden;
   box-shadow: none;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
+}
+
+.header__top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(7, 24, 32, 0.32);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .header.--scrolled .header__top {
   height: 90px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   border-bottom-left-radius: 24px;
   border-bottom-right-radius: 24px;
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.35),
     inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.header.--scrolled .header__top::before {
+  opacity: 1;
 }
 
 .header__logo .logo {
@@ -293,21 +319,6 @@ button {
   color: #ffffff;
 }
 
-.header.--scrolled .header__enquire-btn {
-  border-color: rgba(103, 171, 175, 0.95);
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(0, 104, 115, 0.95), rgba(13, 131, 138, 0.92));
-  box-shadow:
-    0 6px 22px rgba(0, 104, 115, 0.45),
-    0 0 0 1px rgba(103, 171, 175, 0.35);
-}
-
-.header.--scrolled .header__enquire-btn:hover {
-  border-color: #ffffff;
-  background: linear-gradient(135deg, #007b88, #129ca4);
-  color: #ffffff;
-}
-
 .header.--scrolled:not(.--menu-opened) .header__burger svg line {
   stroke: #ffffff;
   filter: none;
@@ -325,6 +336,8 @@ button {
 }
 
 .header__logo {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex: 0 0 auto;
@@ -356,10 +369,10 @@ button {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: clamp(24px, 3vw, 56px);
-  mix-blend-mode: difference;
   transition: color 0.3s ease;
 }
 
@@ -451,70 +464,47 @@ button {
 }
 
 .header.--scrolled .header__enquire-btn.--over-light:not(:hover) {
-  color: #ffffff;
-  border-color: rgba(0, 104, 115, 0.9);
-  background: linear-gradient(135deg, rgba(0, 104, 115, 0.95), rgba(13, 131, 138, 0.92));
+  color: #071820;
+  border-color: rgba(7, 24, 32, 0.65);
+  background: rgba(255, 255, 255, 0.2);
   text-shadow: none;
 }
 
 .header__actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 24px;
 }
 
 .header__enquire-btn {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 24px;
   border-radius: 9999px;
-  border: 1.5px solid rgba(103, 171, 175, 0.9);
-  background: linear-gradient(135deg, rgba(0, 104, 115, 0.92), rgba(13, 131, 138, 0.88));
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: all 0.25s ease;
   white-space: nowrap;
-  box-shadow:
-    0 6px 22px rgba(0, 104, 115, 0.45),
-    0 0 18px rgba(103, 171, 175, 0.25);
-  animation: nominateGlow 3.2s ease-in-out infinite;
-}
-
-.header__enquire-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 65%;
-  height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  pointer-events: none;
-  animation: nominateSheen 4.5s ease-in-out infinite;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .header__enquire-btn:hover {
   border-color: #ffffff;
-  background: linear-gradient(135deg, #007b88, #129ca4);
+  background: rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
-  box-shadow:
-    0 8px 26px rgba(0, 104, 115, 0.6),
-    0 0 22px rgba(103, 171, 175, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 .header__enquire-arrow {
@@ -524,35 +514,6 @@ button {
 
 .header__enquire-btn:hover .header__enquire-arrow {
   transform: translateX(3px);
-}
-
-@keyframes nominateGlow {
-  0%, 100% {
-    box-shadow:
-      0 6px 22px rgba(0, 104, 115, 0.42),
-      0 0 14px rgba(103, 171, 175, 0.22);
-  }
-  50% {
-    box-shadow:
-      0 6px 26px rgba(0, 104, 115, 0.65),
-      0 0 24px rgba(103, 171, 175, 0.5);
-  }
-}
-
-@keyframes nominateSheen {
-  0%, 60% {
-    left: -120%;
-  }
-  100% {
-    left: 160%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header__enquire-btn,
-  .header__enquire-btn::before {
-    animation: none;
-  }
 }
 
 .header__burger {
@@ -623,6 +584,29 @@ button {
     padding: 7px 14px;
     font-size: 10px;
     letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 420px) {
+  .header__top,
+  .header.--scrolled .header__top {
+    padding: 0 12px;
+  }
+
+  .header__logo .logo-img,
+  .header.--scrolled .header__logo .logo-img {
+    height: 28px;
+    max-width: 112px;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .header__enquire-btn {
+    padding: 6px 11px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -899,14 +883,14 @@ button {
 
 .main-screen__subtitle {
   font-family: var(--font-body);
-  font-size: clamp(13px, 1vw, 15px);
+  font-size: clamp(14.5px, 1.15vw, 17px);
   font-weight: 400;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
   text-transform: none;
   letter-spacing: normal;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-  max-width: 440px;
+  max-width: 480px;
 }
 
 .main-screen__explore {
@@ -1014,7 +998,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.78);
   transition: all 0.3s ease;
   position: relative;
   padding-bottom: 4px;
@@ -1104,7 +1088,7 @@ button {
   .main-screen__main {
     height: calc(100vh - 100px);
     height: calc(100svh - 100px);
-    font-size: clamp(20px, 4.4vw, 38px);
+    font-size: clamp(28px, 6.2vw, 48px);
     padding: 0 0 60px;
   }
 
@@ -1128,6 +1112,12 @@ button {
     text-align: center;
   }
 
+  .main-screen__flipper-word {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
   .main-screen__sub-row {
     flex-direction: column;
     align-items: center;
@@ -1144,8 +1134,9 @@ button {
   }
 
   .ships {
-    top: 40% !important;
-    width: clamp(280px, 84vw, 500px);
+    top: 47% !important;
+    width: clamp(360px, 94vw, 680px);
+    max-width: 98vw;
   }
 }
 
@@ -1158,8 +1149,9 @@ button {
   .main-screen__main {
     height: calc(100vh - 90px);
     height: calc(100svh - 90px);
-    font-size: clamp(15px, 4.9vw, 24px);
-    padding: 0 0 54px;
+    font-size: clamp(21px, 6.7vw, 36px);
+    padding: 0 0 52px;
+    justify-content: space-between;
   }
 
   .main-screen__row {
@@ -1167,7 +1159,7 @@ button {
   }
 
   .main-screen__row.--top {
-    margin-top: 6px;
+    margin-top: clamp(56px, 9vh, 96px);
   }
 
   .main-screen__row.--bottom {
@@ -1176,8 +1168,8 @@ button {
   }
 
   .main-screen__subtitle {
-    font-size: 12.5px;
-    line-height: 1.45;
+    font-size: 14.5px;
+    line-height: 1.52;
   }
 
   .main-screen__explore {
@@ -1204,8 +1196,9 @@ button {
   }
 
   .ships {
-    top: 37% !important;
-    width: clamp(250px, 88vw, 360px);
+    top: 46.5% !important;
+    width: clamp(340px, 98vw, 520px);
+    max-width: 100vw;
   }
 }
 
@@ -2259,39 +2252,41 @@ button {
 }
 
 .services-lead-text {
-  max-width: 440px;
+  max-width: 480px;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.94);
   margin: 0;
 }
 
 .services-profile-download {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 20px;
+  gap: 8px;
+  padding: 10px 24px;
   border-radius: 9999px;
-  background: rgba(0, 104, 115, 0.35);
-  border: 1px solid rgba(103, 171, 175, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
 }
 
 .services-profile-download:hover {
-  background: rgba(0, 104, 115, 0.78);
-  border-color: #8fe3e8;
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 /* =========================================================
@@ -3255,8 +3250,9 @@ button {
 
 .form-subheading {
   font-family: var(--font-body);
-  font-size: 13.5px;
-  color: #5b8093;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #47687a;
   margin-bottom: 22px;
 }
 
@@ -3302,7 +3298,19 @@ button {
 }
 
 .form-input::placeholder {
-  color: #94a3b8;
+  color: #64748b;
+}
+
+.form-input--error {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.form-error-msg {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: #b91c1c;
 }
 
 .form-input:focus {
@@ -3470,7 +3478,7 @@ button {
 }
 
 .custom-dropdown__selected-text.--placeholder {
-  color: #94a3b8;
+  color: #64748b;
   font-weight: 400;
 }
 
@@ -3517,6 +3525,13 @@ button {
   box-shadow: 0 16px 36px rgba(0, 38, 51, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
   max-height: 240px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.custom-dropdown__menu::-webkit-scrollbar {
+  display: none;
 }
 
 .custom-dropdown__item {
@@ -3564,6 +3579,228 @@ button {
 .custom-dropdown__item-check {
   color: #006873;
   flex-shrink: 0;
+}
+
+/* --- CUSTOM THEMED DATE PICKER --- */
+.custom-datepicker {
+  position: relative;
+  width: 100%;
+}
+
+.custom-datepicker.--open .custom-datepicker__trigger {
+  background: #ffffff;
+  border-color: #006873;
+  box-shadow: 0 0 0 3px rgba(0, 104, 115, 0.12);
+}
+
+.custom-datepicker__icon {
+  color: #475569;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.custom-datepicker.--open .custom-datepicker__icon,
+.custom-datepicker__trigger:hover .custom-datepicker__icon {
+  color: #006873;
+}
+
+.custom-datepicker__popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 286px;
+  max-width: calc(100vw - 48px);
+  z-index: 120;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(6, 40, 55, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.custom-datepicker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.custom-datepicker__month-year-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 104, 115, 0.08);
+  border: 1px solid rgba(0, 104, 115, 0.18);
+  color: #062837;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.custom-datepicker__month-year-btn:hover {
+  background: rgba(0, 104, 115, 0.16);
+  color: #006873;
+}
+
+.custom-datepicker__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.custom-datepicker__nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #062837;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.custom-datepicker__nav-btn:hover {
+  background: #006873;
+  border-color: #006873;
+  color: #ffffff;
+}
+
+.custom-datepicker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+}
+
+.custom-datepicker__weekday {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  padding: 4px 0;
+}
+
+.custom-datepicker__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.custom-datepicker__day {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #0f172a;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.custom-datepicker__day.--outside {
+  color: #94a3b8;
+}
+
+.custom-datepicker__day:hover:not(.--selected) {
+  background: rgba(0, 104, 115, 0.1);
+  color: #006873;
+}
+
+.custom-datepicker__day.--today:not(.--selected) {
+  border-color: #67abaf;
+  color: #006873;
+  font-weight: 700;
+}
+
+.custom-datepicker__day.--selected {
+  background: #006873;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 104, 115, 0.3);
+}
+
+.custom-datepicker__year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.custom-datepicker__year-btn {
+  padding: 10px 6px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #062837;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.custom-datepicker__year-btn:hover {
+  border-color: #006873;
+  color: #006873;
+}
+
+.custom-datepicker__year-btn.--active {
+  background: #006873;
+  border-color: #006873;
+  color: #ffffff;
+}
+
+.custom-datepicker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.custom-datepicker__footer-btn {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-datepicker__footer-btn.--clear {
+  background: transparent;
+  color: #64748b;
+}
+
+.custom-datepicker__footer-btn.--clear:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.custom-datepicker__footer-btn.--today {
+  background: rgba(0, 104, 115, 0.12);
+  color: #006873;
+}
+
+.custom-datepicker__footer-btn.--today:hover {
+  background: #006873;
+  color: #ffffff;
 }
 
 .form-success-box {
@@ -3722,20 +3959,6 @@ footer#contact,
   color: #8fe3e8;
 }
 
-.footer__vizhinjam-port-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: rgba(143, 227, 232, 0.14);
-  border: 1px solid rgba(143, 227, 232, 0.38);
-  font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #ffffff;
-}
-
 .footer__vizhinjam-title {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
   font-size: clamp(22px, 2.2vw, 30px);
@@ -3759,10 +3982,10 @@ footer#contact,
 
 .footer__vizhinjam-desc {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: 14px;
-  line-height: 1.58;
-  color: rgba(244, 250, 252, 0.94);
-  margin: 2px 0 0;
+  font-size: clamp(15.5px, 1.18vw, 17px);
+  line-height: 1.65;
+  color: #ffffff;
+  margin: 4px 0 0;
   max-width: 62ch;
 }
 
@@ -3794,9 +4017,9 @@ footer#contact,
 
 .footer__vizhinjam-stat-label {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: 11.5px;
-  line-height: 1.42;
-  color: rgba(235, 246, 249, 0.9);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(244, 250, 252, 0.95);
 }
 
 .footer__main-grid {
@@ -3848,9 +4071,9 @@ footer#contact,
 
 .footer__brand-tagline {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: 14.5px;
-  color: rgba(244, 250, 252, 0.94);
-  line-height: 1.55;
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.62;
   max-width: 500px;
   margin: 0;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
@@ -3920,9 +4143,9 @@ footer#contact,
 
 .footer__contact-address {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: 12.5px;
-  color: rgba(241, 248, 250, 0.92);
-  line-height: 1.5;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.55;
   margin: 0;
 }
 
@@ -4304,8 +4527,8 @@ footer#contact,
   }
 
   .services-lead-text {
-    font-size: 14px;
-    line-height: 1.58;
+    font-size: 15.5px;
+    line-height: 1.64;
   }
 
   .services-grid {

@@ -222,7 +222,7 @@ export const ContactCTA: React.FC = () => {
                       id="name"
                       type="text"
                       required
-                      placeholder="e.g. Captain James Vance"
+                      placeholder="e.g. Capt. Rajesh Nair"
                       className="form-input"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
@@ -234,7 +234,7 @@ export const ContactCTA: React.FC = () => {
                       id="email"
                       type="email"
                       required
-                      placeholder="ops@shippingcompany.com"
+                      placeholder="e.g. chartering@maritimeline.com"
                       className="form-input"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
@@ -248,7 +248,7 @@ export const ContactCTA: React.FC = () => {
                     <input
                       id="vessel"
                       type="text"
-                      placeholder="e.g. M/V GOROD VOYAGER (IMO 9XXXXXX)"
+                      placeholder="e.g. M/V Malabar (IMO 9421856)"
                       className="form-input"
                       value={formState.vessel}
                       onChange={(e) => setFormState({ ...formState, vessel: e.target.value })}

@@ -366,12 +366,24 @@ export default function BrochureFold() {
     setStep(2);
   };
 
-  // Preload service images into browser cache so reveals and flips never drop frames decoding
+  // Preload service images after idle so initial Hero LCP loads uncontested
   useEffect(() => {
-    SERVICES.forEach((s) => {
-      const img = new Image();
-      img.src = s.image;
-    });
+    const preload = () => {
+      SERVICES.forEach((s) => {
+        const img = new Image();
+        img.src = s.image;
+      });
+    };
+    const idleWin = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof idleWin.requestIdleCallback === 'function') {
+      const id = idleWin.requestIdleCallback(preload, { timeout: 2500 });
+      return () => idleWin.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(preload, 1200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // SCROLL-DRIVEN SCRUBBED UNFOLD (Desktop >= 1024px) & CLEAN RESPONSIVE FALLBACK
@@ -385,7 +397,6 @@ export default function BrochureFold() {
     const shadow = root.querySelector<HTMLElement>('.fold-brochure__shadow');
     const sheenLeft = root.querySelector<HTMLElement>('.fold-brochure__sheen--left');
     const sheenRight = root.querySelector<HTMLElement>('.fold-brochure__sheen--right');
-    const hint = root.querySelector<HTMLElement>('.fold-brochure__hint');
 
     if (!stage || !left || !right) return;
 
@@ -399,7 +410,6 @@ export default function BrochureFold() {
       left.style.transition = 'none';
       right.style.transition = 'none';
 
-      const STAGE_H = 800;
       const fit = () => 1;
 
       // Set initial 3D folded brochure state
@@ -408,7 +418,6 @@ export default function BrochureFold() {
       if (shadow) gsap.set(shadow, { scaleX: 0.35, opacity: 0.45 });
       if (sheenLeft) gsap.set(sheenLeft, { opacity: 0, xPercent: -100 });
       if (sheenRight) gsap.set(sheenRight, { opacity: 0, xPercent: -100 });
-      if (hint) gsap.set(hint, { y: -(STAGE_H / 2) * (1 - fit()) });
 
       const tl = gsap.timeline({
         paused: true,
@@ -511,9 +520,6 @@ export default function BrochureFold() {
         onLeave: closeFold,
         onEnterBack: playUnfold,
         onLeaveBack: closeFold,
-        onRefresh: () => {
-          if (hint) gsap.set(hint, { y: -(STAGE_H / 2) * (1 - fit()) });
-        },
       });
 
       const handleLoad = () => ScrollTrigger.refresh();
@@ -541,7 +547,6 @@ export default function BrochureFold() {
       left.style.transition = '';
       right.style.transition = '';
       gsap.set([stage, left, right], { clearProps: 'all' });
-      if (hint) gsap.set(hint, { clearProps: 'transform' });
       if (shadow) gsap.set(shadow, { clearProps: 'all' });
       if (sheenLeft) gsap.set(sheenLeft, { clearProps: 'all' });
       if (sheenRight) gsap.set(sheenRight, { clearProps: 'all' });
@@ -622,6 +627,7 @@ export default function BrochureFold() {
 
       <div
         className={`fold-brochure fold-brochure--step-${step}`}
+        data-mobile-tab={mobileTab}
         role="region"
         aria-label="Interactive brochure"
         onClick={() => {
@@ -731,7 +737,14 @@ export default function BrochureFold() {
             </div>
 
             <div className="inside-cover__footer">
-              <span>SELECT A SERVICE IN THE NEXT PANEL →</span>
+              <span className="inside-cover__footer-desktop">SELECT A SERVICE IN THE NEXT PANEL →</span>
+              <button
+                type="button"
+                className="mobile-next-services-btn"
+                onClick={() => setMobileTab('services')}
+              >
+                Explore All Services →
+              </button>
             </div>
           </div>
 
@@ -804,8 +817,8 @@ export default function BrochureFold() {
               </h3>
             </div>
 
-            {/* 8 INTERACTIVE SERVICE BUTTONS */}
-            <div className="selector-list" role="list">
+            {/* 7 INTERACTIVE SERVICE BUTTONS */}
+            <div className="selector-list">
               {SERVICES.map((item, idx) => {
                 const isActive = selectedIndex === idx;
                 const ItemIcon = item.icon;
@@ -813,7 +826,6 @@ export default function BrochureFold() {
                   <button
                     key={item.id}
                     type="button"
-                    role="listitem"
                     className={`selector-item ${isActive ? '--active' : ''}`}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -877,7 +889,7 @@ export default function BrochureFold() {
                 <div className="details-hero__overlay" />
                 <div className="details-hero__meta">
                   <div className="details-hero__meta-left">
-                    <span className="details-hero__index">{currentService.number} / 08</span>
+                    <span className="details-hero__index">{currentService.number} / {String(SERVICES.length).padStart(2, '0')}</span>
                     <span className="details-hero__category">{currentService.category}</span>
                   </div>
                   <div className="details-hero__meta-right">
@@ -966,16 +978,6 @@ export default function BrochureFold() {
           </div>
         </div>
       </div>
-
-      {step === 0 && (
-        <button
-          type="button"
-          className="fold-brochure__hint"
-          onClick={openBrochure}
-        >
-          Click to open services brochure
-        </button>
-      )}
     </section>
   );
 }

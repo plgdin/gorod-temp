@@ -59,8 +59,9 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   };
 
   return (
-    <div ref={dropdownRef} className={`custom-dropdown ${isOpen ? '--open' : ''} ${className}`} id={id}>
+    <div ref={dropdownRef} className={`custom-dropdown ${isOpen ? '--open' : ''} ${className}`}>
       <button
+        id={id}
         type="button"
         className="custom-dropdown__trigger"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -70,24 +71,31 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
         <span className={`custom-dropdown__selected-text ${!selectedOption ? '--placeholder' : ''}`}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <ChevronDown size={18} className="custom-dropdown__chevron" />
+        <ChevronDown size={18} className="custom-dropdown__chevron" aria-hidden="true" />
       </button>
 
       <div className="custom-dropdown__menu-wrapper">
-        <ul className="custom-dropdown__menu" role="listbox">
+        <ul className="custom-dropdown__menu" role="listbox" data-lenis-prevent>
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
               <li
                 key={opt.value}
                 role="option"
+                tabIndex={isOpen ? 0 : -1}
                 aria-selected={isSelected}
                 className={`custom-dropdown__item ${isSelected ? '--selected' : ''}`}
                 onClick={() => handleSelect(opt.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelect(opt.value);
+                  }
+                }}
               >
                 <span className="custom-dropdown__item-label">{opt.label}</span>
                 {opt.badge && <span className="custom-dropdown__item-badge">{opt.badge}</span>}
-                {isSelected && <Check size={16} className="custom-dropdown__item-check" />}
+                {isSelected && <Check size={16} className="custom-dropdown__item-check" aria-hidden="true" />}
               </li>
             );
           })}

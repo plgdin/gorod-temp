@@ -308,11 +308,11 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
           {
             x: 0,
             opacity: 1,
-            duration: 2.0,
+            duration: 1.5,
             ease: 'power3.out',
             immediateRender: false,
           },
-          0.2
+          0.1
         )
         // 4. Hero titles emerge to frame the vessel
         .to(
@@ -320,22 +320,22 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
           {
             opacity: 1,
             y: 0,
-            duration: 0.85,
-            stagger: 0.08,
+            duration: 0.7,
+            stagger: 0.06,
             ease: 'power2.out',
           },
-          1.2
+          0.45
         )
         .to(
           ['.main-screen__sub-row', '.main-screen__bottom-bar'],
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            stagger: 0.1,
+            duration: 0.65,
+            stagger: 0.08,
             ease: 'power2.out',
           },
-          1.4
+          0.65
         )
         // 5. Initial Carrier rests in center for 3.0s before departure loop begins
         .to({}, { duration: 3.0 });
@@ -376,6 +376,10 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
     >
       {/* Central Navigation Marker & Plotting Dots */}
       <Preloader isDone={isPreloaderDone} />
+
+      <h1 className="sr-only">
+        Gorod Marine — Representing Carriers, Bulkers, Tankers, and Cruises Across Seas
+      </h1>
 
       {/* Main Oversized Typography Framing the Center */}
       <div className="main-screen__main">
@@ -450,11 +454,14 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
               vesselRefs.current[idx] = el;
             }}
             className={`ships__vessel --${vessel.id}`}
+            aria-hidden={idx !== activeIdx}
           >
             <img
               src={vessel.imageSrc}
               alt={vessel.alt}
               className="ships__tanker"
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              decoding="async"
             />
           </div>
         ))}

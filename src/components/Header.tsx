@@ -67,7 +67,11 @@ export const Header: React.FC<HeaderProps> = ({
     };
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0
+      );
       setIsScrolled(currentScrollY > 60);
       updateContrast();
     };
