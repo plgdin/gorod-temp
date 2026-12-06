@@ -1082,6 +1082,9 @@ button {
 
 @media (max-width: 992px) {
   .main-screen {
+    --hero-ship-w: clamp(360px, 94vw, 680px);
+    --hero-ship-y: max(43vh, 250px);
+    --hero-ship-y: max(43svh, 250px);
     padding: 80px 20px 20px;
   }
 
@@ -1090,11 +1093,13 @@ button {
     height: calc(100svh - 100px);
     font-size: clamp(28px, 6.2vw, 48px);
     padding: 0 0 60px;
+    justify-content: flex-start;
   }
 
   .main-screen__row.--top {
     align-items: center;
     justify-content: center;
+    margin-top: max(12px, calc(var(--hero-ship-y) - 80px - (var(--hero-ship-w) / 5.7) - 1.05em - 8px));
   }
 
   .main-screen__row.--bottom {
@@ -1102,6 +1107,7 @@ button {
     gap: 8px;
     align-items: center;
     text-align: center;
+    margin-top: calc((var(--hero-ship-w) / 2.85) + 16px);
   }
 
   .main-screen__row.--bottom .main-screen__main-title:nth-child(2) {
@@ -1123,6 +1129,7 @@ button {
     align-items: center;
     text-align: center;
     gap: 14px;
+    margin-top: auto;
   }
 
   .main-screen__subtitle {
@@ -1134,14 +1141,17 @@ button {
   }
 
   .ships {
-    top: 47% !important;
-    width: clamp(360px, 94vw, 680px);
+    top: var(--hero-ship-y) !important;
+    width: var(--hero-ship-w);
     max-width: 98vw;
   }
 }
 
 @media (max-width: 576px) {
   .main-screen {
+    --hero-ship-w: clamp(340px, 98vw, 520px);
+    --hero-ship-y: max(42vh, 227px);
+    --hero-ship-y: max(42svh, 227px);
     padding: 74px 14px 16px;
     min-height: 540px;
   }
@@ -1151,7 +1161,7 @@ button {
     height: calc(100svh - 90px);
     font-size: clamp(21px, 6.7vw, 36px);
     padding: 0 0 52px;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 
   .main-screen__row {
@@ -1159,10 +1169,11 @@ button {
   }
 
   .main-screen__row.--top {
-    margin-top: clamp(56px, 9vh, 96px);
+    margin-top: max(10px, calc(var(--hero-ship-y) - 74px - (var(--hero-ship-w) / 5.7) - 1.05em - 6px));
   }
 
   .main-screen__row.--bottom {
+    margin-top: calc((var(--hero-ship-w) / 2.85) + 12px);
     margin-bottom: 10px;
     gap: 6px;
   }
@@ -1196,8 +1207,8 @@ button {
   }
 
   .ships {
-    top: 46.5% !important;
-    width: clamp(340px, 98vw, 520px);
+    top: var(--hero-ship-y) !important;
+    width: var(--hero-ship-w);
     max-width: 100vw;
   }
 }

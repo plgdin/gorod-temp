@@ -191,23 +191,6 @@
   perspective: 1000px;
 }
 
-/* Soft Cyan Background Geometric Accent */
-.about-image-backdrop-accent {
-  position: absolute;
-  top: 18%;
-  left: 2%;
-  width: 140px;
-  height: 80px;
-  background: rgba(0, 104, 115, 0.35);
-  border: 1px solid rgba(103, 171, 175, 0.3);
-  border-radius: 12px;
-  transform: skewX(-20deg);
-  z-index: 1;
-  opacity: 0.85;
-  pointer-events: none;
-  transition: transform 0.4s ease;
-}
-
 .about-image-container {
   position: relative;
   width: 100%;
@@ -368,10 +351,6 @@
 
   .about-stat-icon-box {
     margin-bottom: 10px;
-  }
-
-  .about-image-backdrop-accent {
-    display: none;
   }
 
   .about-image-container {

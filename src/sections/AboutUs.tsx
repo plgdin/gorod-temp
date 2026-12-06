@@ -43,14 +43,12 @@ const STATS: StatItem[] = [
 export const AboutUs: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
-  const backdropAccentRef = useRef<HTMLDivElement>(null);
   const [counts, setCounts] = useState<{ [key: number]: number }>({ 0: 0, 1: 0, 2: 0 });
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     const imageContainer = imageContainerRef.current;
-    const backdropAccent = backdropAccentRef.current;
     if (!section || !imageContainer) return;
 
     const ctx = gsap.context(() => {
@@ -75,25 +73,6 @@ export const AboutUs: React.FC = () => {
           },
         }
       );
-
-      // Smooth subtle shift for the pastel backdrop accent
-      if (backdropAccent) {
-        gsap.fromTo(
-          backdropAccent,
-          { x: 80, opacity: 0 },
-          {
-            x: 0,
-            opacity: 0.85,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 80%',
-              end: 'top 25%',
-              scrub: 1.5,
-            },
-          }
-        );
-      }
 
       // 2. Narrative and stats entrance
       gsap.from('.about-anim-fade', {
@@ -210,11 +189,6 @@ export const AboutUs: React.FC = () => {
 
           {/* Right Column: Shaped Image */}
           <div className="about-image-wrapper">
-            <div
-              ref={backdropAccentRef}
-              className="about-image-backdrop-accent"
-              aria-hidden="true"
-            />
             <div ref={imageContainerRef} className="about-image-container">
               <img
                 src="/images/about-vessel-port.webp"
