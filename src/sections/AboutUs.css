@@ -94,19 +94,37 @@
   width: 28px;
   height: 2px;
   background-color: var(--light-cyan);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   border-radius: 2px;
   box-shadow: 0 0 8px rgba(103, 171, 175, 0.6);
 }
 
+.about-profile-quote {
+  font-family: 'Articulat CF', var(--font-body, sans-serif);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #a6f0f4;
+  margin: 0 0 14px 0;
+  padding-left: 14px;
+  border-left: 2.5px solid var(--light-cyan);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
 .about-lead-paragraph {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: clamp(16px, 1.25vw, 18.5px);
-  line-height: 1.72;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.66;
   color: rgba(255, 255, 255, 0.96);
-  margin: 0 0 38px 0;
-  max-width: 580px;
+  margin: 0 0 14px 0;
+  max-width: 600px;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.about-lead-paragraph--secondary {
+  margin-bottom: 30px;
+  color: rgba(240, 250, 252, 0.92);
 }
 
 /* 4-Column Horizontal Stats Row */
@@ -121,13 +139,15 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 15px 14px;
+  padding: 16px 14px;
   border-radius: 12px;
-  background: rgba(4, 24, 32, 0.56);
-  border: 1px solid rgba(103, 171, 175, 0.28);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  background: rgba(4, 24, 34, 0.78);
+  border: 1px solid rgba(143, 227, 232, 0.38);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
 }
 
 .about-stat-icon-box {
@@ -163,13 +183,13 @@
 
 .about-stat-title {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a3eef2;
-  margin-bottom: 5px;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  color: #b8f5f9;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
 }
 
 .about-stat-caption {
@@ -177,9 +197,9 @@
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.48;
-  color: rgba(255, 255, 255, 0.96);
+  color: #ffffff;
   margin: 0;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
 }
 
 /* Right Shaped Image Column */
@@ -343,10 +363,10 @@
   }
 
   .about-stat-item {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(4, 24, 34, 0.8);
+    border: 1px solid rgba(143, 227, 232, 0.36);
     border-radius: 12px;
-    padding: 14px 12px;
+    padding: 15px 13px;
   }
 
   .about-stat-icon-box {

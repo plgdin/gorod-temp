@@ -1,9 +1,11 @@
 import React from 'react';
 
-const REGIONAL_OFFICE_ADDRESS = 'Seaport-Airport Road, Thiruvallam, Thiruvananthapuram, Kerala 695527';
+// Query Thiruvallam, Thiruvananthapuram directly so Google Maps pins the regional office
+// area near Vizhinjam rather than matching "Seaport-Airport Road" in Kochi.
+const REGIONAL_OFFICE_LOCATION = 'Thiruvallam, Thiruvananthapuram, Kerala 695527';
 
 export const PortMap: React.FC = () => {
-  const query = REGIONAL_OFFICE_ADDRESS;
+  const query = REGIONAL_OFFICE_LOCATION;
 
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
     query

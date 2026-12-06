@@ -23,11 +23,14 @@ const portOptions = [
 ];
 
 const serviceOptions = [
-  { value: 'Port Agency & Husbandry', label: 'Port Agency & Husbandry' },
-  { value: 'Cargo Supervision & Tallying', label: 'Cargo Supervision & Tallying' },
-  { value: 'Bunkering & Technical Supply', label: 'Bunkering & Technical Supply' },
-  { value: 'Crew Support & Repatriation', label: 'Crew Support & Repatriation' },
-  { value: 'PDA Coordination', label: 'PDA Coordination' },
+  { value: 'Port Agency', label: 'Port Agency' },
+  { value: 'Crew & Welfare', label: 'Crew & Welfare' },
+  { value: 'Vessel Support', label: 'Vessel Support' },
+  { value: 'Maritime Technology', label: 'Maritime Technology' },
+  { value: 'Bunkering', label: 'Bunkering' },
+  { value: 'Cargo Operations', label: 'Cargo Operations' },
+  { value: 'Technical Assistance', label: 'Technical Assistance' },
+  { value: 'Documentation', label: 'Documentation' },
 ];
 
 export const Footer: React.FC = () => {

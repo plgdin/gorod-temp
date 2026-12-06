@@ -615,7 +615,7 @@
   flex-direction: column;
   flex: 1;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   margin: 6px 0;
 }
 
@@ -625,7 +625,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 52px;
+  min-height: 54px;
   padding: 10px 14px;
   border-radius: 9px;
   background: transparent;
@@ -647,16 +647,20 @@
 
 .selector-item__icon {
   width: 24px;
+  height: 24px;
   flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
 .selector-item__title {
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.012em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.2s ease;
 }
 
@@ -665,7 +669,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  min-width: 44px;
+  min-width: 48px;
   flex-shrink: 0;
 }
 
@@ -673,7 +677,10 @@
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
+  min-width: 22px;
+  text-align: right;
   transition: color 0.2s ease;
 }
 

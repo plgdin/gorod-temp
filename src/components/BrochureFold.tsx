@@ -62,9 +62,9 @@ const SERVICES: ServiceItem[] = [
     image: '/images/panel3-port-agency.webp',
     topPhraseLine1: 'EFFICIENCY',
     topPhraseLine2: 'IN EVERY CALL.',
-    headline: 'End-to-end support for smooth port calls.',
+    headline: 'Smooth port calls & local liaison.',
     description:
-      'We act as your local representative, managing all port formalities, liaison with authorities and 24/7 on-ground support to ensure a hassle-free turnaround.',
+      'Coordinating all vessel calls, port formalities, and clearances. Providing reliable local liaison to support smooth and efficient port operations 24/7.',
     capabilities: [
       {
         title: 'Port clearance',
@@ -99,7 +99,7 @@ const SERVICES: ServiceItem[] = [
     topPhraseLine2: 'IN EVERY BERTH.',
     headline: 'Dedicated shore-side care for seafarers.',
     description:
-      'From fast-tracked crew transfers and emergency medical assistance to visas and accommodations, we prioritize the safety, health, and morale of your personnel.',
+      'Facilitating crew changes, transfers, and welfare requirements. Supporting seafarers with responsive coordination, accommodation, and essential services while in port.',
     capabilities: [
       {
         title: 'Crew transfers',
@@ -124,52 +124,17 @@ const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'cargo-ops',
-    number: '03',
-    title: 'Cargo operations',
-    category: 'CARGO OPERATIONS',
-    icon: Package,
-    image: '/images/case-1.webp',
-    topPhraseLine1: 'PRECISION',
-    topPhraseLine2: 'AT THE TERMINAL.',
-    headline: 'Active coordination ship-to-shore.',
-    description:
-      'We streamline terminal liaisons, stevedoring scheduling, cargo survey monitoring, and documentation for prompt turnaround and minimal demurrage.',
-    capabilities: [
-      {
-        title: 'Stevedoring liaison',
-        desc: 'Continuous oversight of crane cycles, hatch operations, and stowage plans.',
-        icon: Package,
-      },
-      {
-        title: 'Terminal dispatch',
-        desc: 'Real-time synchronization with berth planning teams and harbor masters.',
-        icon: Building2,
-      },
-      {
-        title: 'Cargo manifests',
-        desc: 'Accurate customs filings, bill of lading releases, and draft surveys.',
-        icon: FileText,
-      },
-      {
-        title: 'Shift reporting',
-        desc: 'Hourly operations logs and turnaround efficiency tracking.',
-        icon: Radio,
-      },
-    ],
-  },
-  {
     id: 'vessel-support',
-    number: '04',
+    number: '03',
     title: 'Vessel support',
     category: 'VESSEL SUPPORT',
     icon: Ship,
     image: '/images/case-4.webp',
     topPhraseLine1: 'EVERY DETAIL',
     topPhraseLine2: 'COVERED 24/7.',
-    headline: 'Husbandry and provisions on demand.',
+    headline: 'Operational assistance & local arrangements.',
     description:
-      'From fresh provisions and potable water supplies to sludge disposal and spare parts in transit, our network delivers whatever your vessel requires.',
+      'Coordinating the services vessels need while in port — from fresh provisions and spares logistics to launch services — keeping port calls running smoothly.',
     capabilities: [
       {
         title: 'Ship provisions',
@@ -194,52 +159,52 @@ const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'documentation',
-    number: '05',
-    title: 'Documentation & liaison',
-    category: 'DOCUMENTATION & LIAISON',
-    icon: FileText,
-    image: '/images/case-3.webp',
-    topPhraseLine1: 'COMPLIANCE',
-    topPhraseLine2: 'WITHOUT DELAY.',
-    headline: 'Rigorous compliance across every jurisdiction.',
+    id: 'maritime-technology',
+    number: '04',
+    title: 'Maritime technology',
+    category: 'MARITIME TECHNOLOGY',
+    icon: Cpu,
+    image: '/images/case-8.webp',
+    topPhraseLine1: 'DIGITAL',
+    topPhraseLine2: 'PORT PRECISION.',
+    headline: 'Data-driven solutions & smarter workflows.',
     description:
-      'Navigating complex port bylaws, customs documentation, maritime health declarations, and environmental certifications without operational friction.',
+      'Applying technology and data-driven solutions to maritime operations — improving visibility, coordination, and efficiency through smarter port call workflows.',
     capabilities: [
       {
-        title: 'Customs clearance',
-        desc: 'Advance electronic manifest filings (EDI) and port clearances.',
+        title: 'Digital port reporting',
+        desc: 'Real-time vessel movement logs and milestone alerts for principals.',
+        icon: Radio,
+      },
+      {
+        title: 'Electronic filings',
+        desc: 'Automated EDI customs manifests, e-clearances, and digital port docs.',
         icon: FileSignature,
       },
       {
-        title: 'Harbor filings',
-        desc: 'Pilotage bookings, tug reservations, and harbor paperwork.',
-        icon: FileCheck,
-      },
-      {
-        title: 'Disbursements',
-        desc: 'Transparent proforma disbursement accounting with zero hidden markup.',
+        title: 'Smart PDA tracking',
+        desc: 'Transparent digital disbursement accounting with live cost visibility.',
         icon: Receipt,
       },
       {
-        title: 'Regulatory advisory',
-        desc: 'Real-time updates on tariffs, cabotage, and regional rules.',
-        icon: ShieldCheck,
+        title: 'Navigation & comms',
+        desc: 'Shore coordination for bridge electronics, satellite comms, and diagnostics.',
+        icon: Cpu,
       },
     ],
   },
   {
     id: 'bunkering',
-    number: '06',
+    number: '05',
     title: 'Bunkering',
-    category: 'BUNKERING & FUELS',
+    category: 'BUNKERING',
     icon: Droplets,
     image: '/images/case-5.webp',
     topPhraseLine1: 'FUELING',
     topPhraseLine2: 'GLOBAL VOYAGES.',
-    headline: 'Audited marine refueling operations.',
+    headline: 'Reliable supply coordination & planning.',
     description:
-      'Coordinating audited bunker barges, sampling verification, ISO 8217 quality checks, and minimal waiting times for offshore fuel deliveries.',
+      'Facilitating marine fuel requirements through reliable supply coordination, supporting vessel bunkering with responsive service and operational planning.',
     capabilities: [
       {
         title: 'Barge coordination',
@@ -264,6 +229,41 @@ const SERVICES: ServiceItem[] = [
     ],
   },
   {
+    id: 'cargo-ops',
+    number: '06',
+    title: 'Cargo operations',
+    category: 'CARGO OPERATIONS',
+    icon: Package,
+    image: '/images/case-1.webp',
+    topPhraseLine1: 'PRECISION',
+    topPhraseLine2: 'AT THE TERMINAL.',
+    headline: 'Active coordination ship-to-shore.',
+    description:
+      'Coordinating cargo handling and port-side operations, supporting efficient movement, handling, and transfer of cargo through port facilities.',
+    capabilities: [
+      {
+        title: 'Stevedoring liaison',
+        desc: 'Continuous oversight of crane cycles, hatch operations, and stowage plans.',
+        icon: Package,
+      },
+      {
+        title: 'Terminal dispatch',
+        desc: 'Real-time synchronization with berth planning teams and harbor masters.',
+        icon: Building2,
+      },
+      {
+        title: 'Cargo manifests',
+        desc: 'Accurate customs filings, bill of lading releases, and draft surveys.',
+        icon: FileText,
+      },
+      {
+        title: 'Shift reporting',
+        desc: 'Hourly operations logs and turnaround efficiency tracking.',
+        icon: Radio,
+      },
+    ],
+  },
+  {
     id: 'technical-assistance',
     number: '07',
     title: 'Technical assistance',
@@ -272,9 +272,9 @@ const SERVICES: ServiceItem[] = [
     image: '/images/case-7.webp',
     topPhraseLine1: 'FAST REPAIR',
     topPhraseLine2: 'INTERVENTION.',
-    headline: 'Class-certified technicians and divers.',
+    headline: 'Vessel maintenance & operational readiness.',
     description:
-      'Connecting ship superintendents with dry docks, underwater hull cleaning, diving inspection, and specialized marine electrical engineers.',
+      'Coordinating technical support, vessel maintenance, and repair requirements to ensure operational readiness — connecting vessels with the right expertise when needed.',
     capabilities: [
       {
         title: 'Diving surveys',
@@ -299,37 +299,37 @@ const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'maritime-technology',
+    id: 'documentation',
     number: '08',
-    title: 'Maritime technology',
-    category: 'MARITIME TECHNOLOGY',
-    icon: Cpu,
-    image: '/images/case-8.webp',
-    topPhraseLine1: 'DIGITAL',
-    topPhraseLine2: 'PORT PRECISION.',
-    headline: 'Smart systems for modern vessel operations.',
+    title: 'Documentation',
+    category: 'DOCUMENTATION',
+    icon: FileText,
+    image: '/images/case-3.webp',
+    topPhraseLine1: 'COMPLIANCE',
+    topPhraseLine2: 'WITHOUT DELAY.',
+    headline: 'Accurate clearances & regulatory formalities.',
     description:
-      'Streamlining port call workflows through electronic filings, real-time movement tracking, transparent digital PDAs, and onboard technical support.',
+      'Supporting vessel, cargo, and port documentation — including clearances, submissions, and regulatory formalities — with accuracy and timely coordination.',
     capabilities: [
       {
-        title: 'Digital port reporting',
-        desc: 'Real-time vessel movement logs and milestone alerts for principals.',
-        icon: Radio,
-      },
-      {
-        title: 'Electronic filings',
-        desc: 'Automated EDI customs manifests, e-clearances, and digital port docs.',
+        title: 'Customs clearance',
+        desc: 'Advance electronic manifest filings (EDI) and port clearances.',
         icon: FileSignature,
       },
       {
-        title: 'Smart PDA tracking',
-        desc: 'Transparent digital disbursement accounting with live cost visibility.',
+        title: 'Harbor filings',
+        desc: 'Pilotage bookings, tug reservations, and harbor paperwork.',
+        icon: FileCheck,
+      },
+      {
+        title: 'Disbursements',
+        desc: 'Transparent proforma disbursement accounting with zero hidden markup.',
         icon: Receipt,
       },
       {
-        title: 'Navigation & comms',
-        desc: 'Shore coordination for bridge electronics, satellite comms, and diagnostics.',
-        icon: Cpu,
+        title: 'Regulatory advisory',
+        desc: 'Real-time updates on tariffs, cabotage, and regional rules.',
+        icon: ShieldCheck,
       },
     ],
   },
@@ -726,13 +726,13 @@ export default function BrochureFold() {
 
             <div className="inside-cover__quote-block">
               <blockquote className="inside-cover__quote">
-                &ldquo;Precision on shore, confidence at sea &mdash; every port call handled like our own.&rdquo;
+                &ldquo;Simplifying operations. Delivering responsive service with speed and efficiency.&rdquo;
               </blockquote>
               <div className="inside-cover__hashtags">
+                <span>#RepresentationAcrossSeas</span>
+                <span>#SimplifyingOperations</span>
+                <span>#VizhinjamPort</span>
                 <span>#GorodMarine</span>
-                <span>#PortAgency</span>
-                <span>#MaritimeIndia</span>
-                <span>#VesselHusbandry</span>
               </div>
             </div>
 
@@ -817,7 +817,7 @@ export default function BrochureFold() {
               </h3>
             </div>
 
-            {/* 7 INTERACTIVE SERVICE BUTTONS */}
+            {/* 8 INTERACTIVE SERVICE BUTTONS */}
             <div className="selector-list">
               {SERVICES.map((item, idx) => {
                 const isActive = selectedIndex === idx;

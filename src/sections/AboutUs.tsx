@@ -158,8 +158,16 @@ export const AboutUs: React.FC = () => {
 
             <div className="about-headline-divider about-anim-fade" aria-hidden="true" />
 
+            <p className="about-profile-quote about-anim-fade">
+              &ldquo;Respecting the legacy of the sea, Reimagining the way forward.&rdquo;
+            </p>
+
             <p className="about-lead-paragraph about-anim-fade">
-              Gorod International Agency Pvt Ltd is a representation-oriented company for overseas business clients and is a fully multimodal logistics agency. We provide end-to-end, cost-effective, and reliable solutions that keep global trade moving.
+              <strong>Gorod Marine</strong> is the marine services division of Gorod International Agency Pvt. Ltd., established with a vision to bring a progressive approach to vessel services and maritime operations. Rooted in the experience and industry relationships of seasoned maritime professionals based in Fujairah, UAE, we unite decades of operational knowledge with a new generation of talent driven by technology, data, and innovation.
+            </p>
+
+            <p className="about-lead-paragraph about-lead-paragraph--secondary about-anim-fade">
+              From our operational base at Vizhinjam International Seaport with an expanding focus across Indian ports, we combine operational expertise, responsive execution, and in-house digital capabilities to simplify processes, improve coordination, and deliver high standards of service to every vessel we serve.
             </p>
 
             {/* 4-Column Horizontal Stats Row */}
