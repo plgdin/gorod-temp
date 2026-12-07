@@ -167,30 +167,6 @@ export const AboutUs: React.FC = () => {
             <p className="about-lead-paragraph about-lead-paragraph--secondary about-anim-fade">
               From our operational base at Vizhinjam International Seaport with an expanding focus across Indian ports, we combine operational expertise, responsive execution, and in-house digital capabilities to simplify processes, improve coordination, and deliver high standards of service to every vessel we serve.
             </p>
-
-            {/* 4-Column Horizontal Stats Row */}
-            <div className="about-stats-row about-anim-fade">
-              {STATS.map((stat, i) => {
-                const Icon = stat.icon;
-                let displayVal = stat.value;
-                if (hasAnimated) {
-                  if (i === 0) displayVal = `${counts[0]}+`;
-                  if (i === 1) displayVal = `${counts[1].toLocaleString()}+`;
-                  if (i === 2) displayVal = `${counts[2]}+`;
-                }
-
-                return (
-                  <div key={i} className="about-stat-item">
-                    <div className="about-stat-icon-box">
-                      <Icon size={19} strokeWidth={2} />
-                    </div>
-                    <div className="about-stat-number">{displayVal}</div>
-                    <div className="about-stat-title">{stat.label}</div>
-                    <p className="about-stat-caption">{stat.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
           {/* Right Column: Shaped Image */}
@@ -205,6 +181,30 @@ export const AboutUs: React.FC = () => {
               />
             </div>
           </div>
+        </div>
+
+        {/* 4-Column Horizontal Stats Row */}
+        <div className="about-stats-row about-anim-fade">
+          {STATS.map((stat, i) => {
+            const Icon = stat.icon;
+            let displayVal = stat.value;
+            if (hasAnimated) {
+              if (i === 0) displayVal = `${counts[0]}+`;
+              if (i === 1) displayVal = `${counts[1].toLocaleString()}+`;
+              if (i === 2) displayVal = `${counts[2]}+`;
+            }
+
+            return (
+              <div key={i} className="about-stat-item">
+                <div className="about-stat-icon-box">
+                  <Icon size={19} strokeWidth={2} />
+                </div>
+                <div className="about-stat-number">{displayVal}</div>
+                <div className="about-stat-title">{stat.label}</div>
+                <p className="about-stat-caption">{stat.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

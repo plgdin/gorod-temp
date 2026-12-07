@@ -37,7 +37,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: clamp(32px, 3.6vw, 48px);
   position: relative;
 }
 
@@ -46,8 +46,8 @@
    ------------------------------------------------------ */
 .about-top-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(40px, 5vw, 84px);
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(32px, 4.5vw, 68px);
   align-items: center;
 }
 
@@ -79,7 +79,7 @@
   letter-spacing: -0.025em;
   color: #ffffff;
   margin: 0 0 16px 0;
-  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .about-main-headline-italic {
@@ -87,7 +87,7 @@
   font-style: italic;
   font-weight: 700;
   color: var(--light-cyan);
-  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .about-profile-quote {
@@ -97,8 +97,8 @@
   font-weight: 600;
   line-height: 1.45;
   color: #a6f0f4;
-  margin: 0 0 14px 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  margin: 0 0 16px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 .about-lead-paragraph {
@@ -107,20 +107,21 @@
   line-height: 1.66;
   color: rgba(255, 255, 255, 0.96);
   margin: 0 0 14px 0;
-  max-width: 600px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.8);
+  max-width: 60ch;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+  text-wrap: pretty;
 }
 
 .about-lead-paragraph--secondary {
-  margin-bottom: 30px;
+  margin-bottom: 0;
   color: rgba(240, 250, 252, 0.92);
 }
 
 /* 4-Column Horizontal Stats Row */
 .about-stats-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(12px, 1.5vw, 18px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
   align-items: stretch;
 }
 
@@ -128,15 +129,22 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px 14px;
-  border-radius: 12px;
-  background: rgba(4, 24, 34, 0.78);
-  border: 1px solid rgba(143, 227, 232, 0.38);
+  padding: 20px 20px 18px;
+  border-radius: 16px;
+  background: rgba(5, 28, 38, 0.52);
+  border: 1px solid rgba(143, 227, 232, 0.26);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.34),
-    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    0 10px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.about-stat-item:hover {
+  background: rgba(5, 32, 44, 0.66);
+  border-color: rgba(143, 227, 232, 0.45);
+  transform: translateY(-2px);
 }
 
 .about-stat-icon-box {
@@ -161,34 +169,35 @@
 
 .about-stat-number {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: clamp(26px, 2.3vw, 34px);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   line-height: 1.1;
-  margin-bottom: 5px;
-  letter-spacing: -0.01em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .about-stat-title {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #b8f5f9;
   margin-bottom: 6px;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 .about-stat-caption {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
   font-size: 13.5px;
   font-weight: 500;
-  line-height: 1.48;
-  color: #ffffff;
+  line-height: 1.5;
+  color: rgba(235, 247, 250, 0.92);
   margin: 0;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  text-wrap: pretty;
 }
 
 /* Right Shaped Image Column */
@@ -203,8 +212,8 @@
 .about-image-container {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  height: 480px;
+  max-width: 600px;
+  height: clamp(410px, 34vw, 480px);
   z-index: 2;
   will-change: transform, opacity;
   filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.4));
@@ -226,88 +235,12 @@
 }
 
 /* ------------------------------------------------------
-   BOTTOM ROW: OUR VISION DOSSIER CARD
-   ------------------------------------------------------ */
-.about-vision-banner {
-  background: rgba(4, 28, 36, 0.8);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-radius: 14px;
-  padding: 34px 44px;
-  display: grid;
-  grid-template-columns: 0.85fr 1px 2.15fr;
-  align-items: center;
-  gap: 36px;
-  box-sizing: border-box;
-  border: 1px solid rgba(103, 171, 175, 0.25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
-
-.about-vision-left {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-vision-tag {
-  font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--light-cyan);
-  margin-bottom: 8px;
-}
-
-.about-vision-heading {
-  font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: clamp(21px, 2vw, 27px);
-  font-weight: 800;
-  line-height: 1.2;
-  color: #ffffff;
-  margin: 0 0 12px 0;
-  letter-spacing: -0.01em;
-}
-
-.about-vision-heading-italic {
-  font-style: italic;
-  font-weight: 700;
-  color: var(--light-cyan);
-}
-
-.about-vision-divider {
-  width: 24px;
-  height: 2px;
-  background-color: var(--light-cyan);
-  border-radius: 2px;
-}
-
-.about-vision-vertical-rule {
-  width: 1px;
-  height: 100%;
-  min-height: 80px;
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.about-vision-right {
-  display: flex;
-  align-items: center;
-}
-
-.about-vision-paragraph {
-  font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: clamp(15px, 1.15vw, 16.5px);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.94);
-  margin: 0;
-}
-
-/* ------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    ------------------------------------------------------ */
 @media (max-width: 1100px) {
   .about-top-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
   }
 
   .about-image-wrapper {
@@ -316,17 +249,11 @@
 
   .about-image-container {
     max-width: 100%;
-    height: 400px;
+    height: 360px;
   }
 
-  .about-vision-banner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 28px 24px;
-  }
-
-  .about-vision-vertical-rule {
-    display: none;
+  .about-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -338,24 +265,30 @@
     border-radius: 20px;
   }
 
+  .about-ref-container {
+    gap: 24px;
+  }
+
   .about-top-grid {
-    gap: 28px;
+    gap: 24px;
   }
 
   .about-lead-paragraph {
-    margin-bottom: 24px;
+    margin-bottom: 12px;
+  }
+
+  .about-lead-paragraph--secondary {
+    margin-bottom: 0;
   }
 
   .about-stats-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .about-stat-item {
-    background: rgba(4, 24, 34, 0.8);
-    border: 1px solid rgba(143, 227, 232, 0.36);
-    border-radius: 12px;
-    padding: 15px 13px;
+    border-radius: 14px;
+    padding: 16px 14px;
   }
 
   .about-stat-icon-box {

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T13:23:49+05:30",
+  "title": "Design System: Gorod Marine",
+  "extensions": {
+    "colorMeta": {
+      "deep-cyan": {
+        "role": "primary",
+        "displayName": "Deep Maritime Cyan",
+        "canonical": "#006873",
+        "tonalRamp": ["#021619", "#032b30", "#044148", "#006873", "#1b8590", "#4da3ac", "#8ac3c9", "#d2ecef"]
+      },
+      "light-cyan": {
+        "role": "secondary",
+        "displayName": "Seafoam Cyan",
+        "canonical": "#67abaf",
+        "tonalRamp": ["#102527", "#1f4244", "#326467", "#67abaf", "#86bfc2", "#a5d3d5", "#c8e6e8", "#eaf6f7"]
+      },
+      "ice-cyan": {
+        "role": "secondary",
+        "displayName": "Ice Cyan",
+        "canonical": "#8fe3e8",
+        "tonalRamp": ["#11292b", "#204c4f", "#337579", "#54aab0", "#8fe3e8", "#afecee", "#cef4f6", "#ecfbfc"]
+      },
+      "ocean-abyss": {
+        "role": "neutral",
+        "displayName": "Ocean Abyss",
+        "canonical": "#071820",
+        "tonalRamp": ["#040d11", "#071820", "#0f2c39", "#1d4557", "#366478", "#628c9e", "#9cb9c6", "#dde8ed"]
+      },
+      "brochure-paper": {
+        "role": "neutral",
+        "displayName": "Brochure Paper",
+        "canonical": "#f7f7f4",
+        "tonalRamp": ["#242422", "#474743", "#6d6d68", "#969690", "#bcbcb6", "#dadad4", "#efefeb", "#f7f7f4"]
+      }
+    },
+    "typographyMeta": {
+      "hero-display": { "displayName": "Hero Display", "purpose": "Framing vessel showcase lines in Hero only." },
+      "display": { "displayName": "Display", "purpose": "Major section titles (About Us, Services)." },
+      "headline": { "displayName": "Headline", "purpose": "Card and brochure panel headlines." },
+      "title": { "displayName": "Title", "purpose": "Form headings and sub-panel titles." },
+      "body": { "displayName": "Body", "purpose": "Editorial paragraphs and service descriptions." },
+      "label": { "displayName": "Label", "purpose": "Uppercase eyebrows, navigation links, and button copy." }
+    },
+    "shadows": [
+      {
+        "name": "frosted-section",
+        "value": "0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2)",
+        "purpose": "Outer frosted glass containers over ocean photography."
+      },
+      {
+        "name": "frosted-stat",
+        "value": "0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+        "purpose": "Inner metric tiles nested inside frosted glass sections."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.16)",
+        "purpose": "Fixed navigation bar glass edge when scrolled past hero top."
+      },
+      {
+        "name": "form-card",
+        "value": "0 24px 50px rgba(0, 0, 0, 0.45)",
+        "purpose": "White PDA nomination form card elevation over footer background."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-smooth",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Default smooth easing across UI transitions."
+      },
+      {
+        "name": "brochure-fold",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "3D trifold panel unfold and mobile deck slide."
+      },
+      {
+        "name": "lenis-scroll",
+        "value": "duration: 1.2s, offset: -70",
+        "purpose": "Smooth anchor navigation between hero, about, services, and contact."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "576px" },
+      { "name": "sm-stats", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg-nav", "value": "992px" },
+      { "name": "lg-brochure", "value": "1024px" },
+      { "name": "xl-about", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Glass CTA Pill",
+      "kind": "button",
+      "refersTo": "button-glass-cta",
+      "description": "Primary header and download frosted-glass pill action.",
+      "html": "<a href=\"#contact\" class=\"ds-glass-cta\"><span>NOMINATE NOW</span><span>&rarr;</span></a>",
+      "css": ".ds-glass-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 9999px; border: 1.5px solid rgba(255, 255, 255, 0.72); background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: #ffffff; font-family: 'Articulat CF', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; } .ds-glass-cta:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); } .ds-glass-cta:focus-visible { outline: 2px solid #8fe3e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Submit Button",
+      "kind": "button",
+      "refersTo": "button-primary-submit",
+      "description": "Full-width PDA nomination submit action inside the white form card.",
+      "html": "<button type=\"submit\" class=\"ds-btn-submit\"><span>SUBMIT PORT CALL REQUEST</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; background: #006873; color: #ffffff; font-family: 'Articulat CF', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 9px; cursor: pointer; transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease; } .ds-btn-submit:hover { background: #00505a; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0, 104, 115, 0.3); } .ds-btn-submit:focus-visible { outline: 2px solid #006873; outline-offset: 2px; }"
+    },
+    {
+      "name": "Frosted Stat Card",
+      "kind": "card",
+      "refersTo": "card-frosted-stat",
+      "description": "Metric card used inside About Us and Vizhinjam Hero frosted containers.",
+      "html": "<div class=\"ds-stat-card\"><div class=\"ds-stat-value\">20+</div><div class=\"ds-stat-label\">YEARS OF EXPERIENCE</div><p class=\"ds-stat-desc\">Proven operational pedigree</p></div>",
+      "css": ".ds-stat-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 18px; border-radius: 16px; background: rgba(5, 28, 38, 0.52); border: 1px solid rgba(143, 227, 232, 0.26); backdrop-filter: blur(8px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14); transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease; } .ds-stat-card:hover { background: rgba(5, 32, 44, 0.66); border-color: rgba(143, 227, 232, 0.45); transform: translateY(-2px); } .ds-stat-value { font-family: 'Articulat CF', sans-serif; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffffff; line-height: 1.1; } .ds-stat-label { font-family: 'Articulat CF', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #b8f5f9; } .ds-stat-desc { margin: 0; font-family: 'Articulat CF', sans-serif; font-size: 13.5px; color: rgba(235, 247, 250, 0.92); line-height: 1.5; }"
+    },
+    {
+      "name": "Form Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Standard input and custom select trigger for the PDA request form.",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"e.g. Capt. Rajesh Nair\" />",
+      "css": ".ds-input { width: 100%; height: 52px; padding: 0 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; font-family: 'Articulat CF', sans-serif; font-size: 14px; color: #0f172a; transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; } .ds-input::placeholder { color: #64748b; } .ds-input:focus { outline: none; background: #ffffff; border-color: #006873; box-shadow: 0 0 0 3px rgba(0, 104, 115, 0.12); }"
+    },
+    {
+      "name": "Brochure Service Selector Item",
+      "kind": "nav",
+      "description": "Interactive service index row inside Panel 2 of the trifold brochure.",
+      "html": "<button type=\"button\" class=\"ds-selector-item ds-selector-item--active\"><span>Port agency</span><span class=\"ds-selector-index\">01</span></button>",
+      "css": ".ds-selector-item { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 10px 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #10272f; font-family: 'Articulat CF', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-selector-item:hover { background: rgba(0, 0, 0, 0.05); } .ds-selector-item--active { background: #073e45; color: #ffffff; box-shadow: 0 4px 14px rgba(7, 62, 69, 0.28); } .ds-selector-index { font-size: 13px; font-variant-numeric: tabular-nums; opacity: 0.85; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bridge Glass Over Deep Water",
+    "overview": "Gorod Marine's interface pairs a continuous, scroll-linked aerial ocean-to-port parallax canvas with translucent frosted-glass cards and one crisp printed-paper moment in the interactive services brochure. Navigation, editorial metrics, and regional operations float directly over live maritime photography without heavy opaque wrappers, preserving depth while keeping operational copy sharp and scannable across desktop and mobile viewports.\n\nEvery surface earns its contrast through controlled translucency and clean geometric structure rather than ornamental clutter. The brand avoids generic agency gradients, neon borders, and decorative dividers, reserving saturated color strictly for maritime teal accents and interactive states.",
+    "keyCharacteristics": [
+      "Continuous four-slice WebP ocean parallax track transitioning from open sea in the Hero to Vizhinjam sunset port terminals in the Contact footer.",
+      "Translucent frosted glass containers (backdrop-filter) with 1px specular borders and 20px–32px corners over dark water.",
+      "Contrast-aware fixed header that adapts individual links, logo, CTA pill, and mobile menu icon to dark ink (#071820) whenever white panels or forms scroll underneath.",
+      "High-contrast white tactical nomination form card and warm off-white brochure selector panel providing tactile contrast against the surrounding dark ocean."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Hue Telemetry Rule",
+        "body": "All maritime accents stay within the deep-teal to ice-cyan spectrum (184°–192°); warm sunset tones appear only in photography, never as UI chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "All dynamic counters, brochure service indices (01–08), and Vizhinjam metrics (10 NM, 20M+, 22M) enforce font-variant-numeric: tabular-nums so columns and chevrons align cleanly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Translucent Hierarchy Rule",
+        "body": "Outer wrappers stay light and airy (8% white or 16% ocean tint) so water motion remains visible; nested stat cards carry darker 48%–52% ocean tint only to guarantee text contrast ≥4.5:1.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve translucent frosted glass layering (blur(8px–18px)) over the continuous ocean parallax background on all Hero, About, Header, and Contact left-column surfaces.",
+      "Do preserve text-wrap: balance on multi-line display headings and tabular-nums on counters, brochure indices, and metric values.",
+      "Do keep prefers-reduced-motion: reduce guards on CSS ambient animations (nominateGlow, nominateSheen).",
+      "Do keep --over-light active regardless of --scrolled state whenever the header stays translucent (<= 0.35 background alpha)."
+    ],
+    "donts": [
+      "Don't add duplicate Gorod Marine logos inside section bodies (the fixed header and closed brochure cover already carry the mark).",
+      "Don't add decorative horizontal or vertical accent rules next to headings, quotes, or form titles.",
+      "Don't replace DrukWideMedium or 'Articulat CF' font stacks with generic system fonts.",
+      "Don't query \"Seaport-Airport Road\" directly in Google Maps embeds for Thiruvallam (query Thiruvallam, Thiruvananthapuram, Kerala 695527 so the pin stays in Thiruvananthapuram near Vizhinjam rather than snapping to Kochi)."
+    ]
+  }
+}

@@ -57,12 +57,10 @@ export const Header: React.FC<HeaderProps> = ({
         return false;
       };
 
-      const navItems = Array.from(header.querySelectorAll<HTMLElement>('.header__nav-item'));
-      const navIsOverLight = navItems.some(isOnLightSurface);
-      navItems.forEach((item) => item.classList.toggle('--over-light', navIsOverLight));
-
       header
-        .querySelectorAll<HTMLElement>('.header__enquire-btn, .header__logo .logo')
+        .querySelectorAll<HTMLElement>(
+          '.header__nav-item, .header__enquire-btn, .header__logo .logo, .header__burger'
+        )
         .forEach((item) => item.classList.toggle('--over-light', isOnLightSurface(item)));
     };
 

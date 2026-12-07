@@ -266,9 +266,9 @@ button {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: rgba(6, 26, 36, 0.36);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(6, 26, 36, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
   opacity: 0;
@@ -435,27 +435,51 @@ button {
   text-shadow: none;
 }
 
-.header:not(.--scrolled) .header__nav-item.--over-light,
-.header:not(.--scrolled) .header__nav-item.--over-light:hover,
-.header:not(.--scrolled) .header__nav-item.--over-light.--active {
+.header__nav-item.--over-light,
+.header__nav-item.--over-light:hover,
+.header__nav-item.--over-light.--active,
+.header.--scrolled .header__nav-item.--over-light,
+.header.--scrolled .header__nav-item.--over-light:hover,
+.header.--scrolled .header__nav-item.--over-light.--active {
   color: #071820;
   text-shadow: none;
   mix-blend-mode: normal;
 }
 
-.header:not(.--scrolled) .header__nav-item.--over-light::after {
+.header__nav-item.--over-light::after,
+.header.--scrolled .header__nav-item.--over-light::after,
+.header.--scrolled .header__nav-item.--over-light.--active::after {
   background: #071820;
 }
 
-.header:not(.--scrolled) .header__logo .logo.--over-light .logo-img {
+.header__logo .logo.--over-light .logo-img,
+.header.--scrolled .header__logo .logo.--over-light .logo-img {
   filter: brightness(0) saturate(100%);
 }
 
-.header.--scrolled .header__enquire-btn.--over-light:not(:hover) {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.1);
+.header__enquire-btn.--over-light,
+.header.--scrolled .header__enquire-btn.--over-light {
+  color: #071820;
+  border-color: rgba(7, 24, 32, 0.72);
+  background: rgba(255, 255, 255, 0.45);
   text-shadow: none;
+  box-shadow:
+    0 4px 16px rgba(7, 24, 32, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  animation: none;
+}
+
+.header__enquire-btn.--over-light::before,
+.header.--scrolled .header__enquire-btn.--over-light::before {
+  animation: none;
+  opacity: 0;
+}
+
+.header__enquire-btn.--over-light:hover,
+.header.--scrolled .header__enquire-btn.--over-light:hover {
+  color: #ffffff;
+  border-color: #071820;
+  background: #071820;
 }
 
 .header__actions {
@@ -585,6 +609,12 @@ button {
   stroke-width: 2.5;
   transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.header__burger.--over-light:not(.--open) svg line,
+.header.--scrolled .header__burger.--over-light:not(.--open) svg line {
+  stroke: #071820;
+  filter: none;
 }
 
 .header__burger.--open svg line:nth-child(1) {
@@ -4001,10 +4031,10 @@ footer#contact,
 /* --- INDIA PRESENCE & VIZHINJAM HERO --- */
 .footer__vizhinjam-hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(20px, 2.8vw, 38px);
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(24px, 3.2vw, 48px);
   align-items: center;
-  padding: clamp(22px, 2.6vw, 34px);
+  padding: clamp(24px, 2.9vw, 38px);
   margin-bottom: clamp(22px, 2.6vw, 30px);
   box-sizing: border-box;
 }
@@ -4012,7 +4042,7 @@ footer#contact,
 .footer__vizhinjam-copy {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 
 .footer__vizhinjam-badge-row {
@@ -4020,29 +4050,31 @@ footer#contact,
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin-bottom: 2px;
+  margin-bottom: 10px;
 }
 
 .footer__vizhinjam-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8fe3e8;
 }
 
 .footer__vizhinjam-title {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(23px, 2.2vw, 31px);
   font-weight: 800;
-  line-height: 1.16;
-  letter-spacing: -0.015em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: #ffffff;
-  margin: 0;
+  margin: 0 0 8px;
+  max-width: 26ch;
+  text-wrap: balance;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
@@ -4050,52 +4082,66 @@ footer#contact,
   font-family: 'Articulat CF', var(--font-display, sans-serif);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: #b5eff2;
-  margin: 0;
+  margin: 0 0 14px;
 }
 
 .footer__vizhinjam-desc {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
-  font-size: clamp(15.5px, 1.18vw, 17px);
-  line-height: 1.65;
-  color: #ffffff;
-  margin: 4px 0 0;
-  max-width: 62ch;
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  line-height: 1.66;
+  color: rgba(244, 250, 252, 0.94);
+  margin: 0;
+  max-width: 58ch;
+  text-wrap: pretty;
 }
 
 .footer__vizhinjam-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
+  align-items: stretch;
 }
 
 .footer__vizhinjam-stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px 14px;
-  border-radius: 14px;
-  background: rgba(4, 24, 34, 0.76);
-  border: 1px solid rgba(143, 227, 232, 0.34);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 18px;
+  border-radius: 16px;
+  background: rgba(5, 28, 38, 0.48);
+  border: 1px solid rgba(143, 227, 232, 0.24);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.footer__vizhinjam-stat:hover {
+  background: rgba(5, 32, 44, 0.62);
+  border-color: rgba(143, 227, 232, 0.45);
+  transform: translateY(-2px);
 }
 
 .footer__vizhinjam-stat-value {
   font-family: 'Articulat CF', var(--font-display, sans-serif);
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: clamp(28px, 2.35vw, 36px);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: #ffffff;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .footer__vizhinjam-stat-label {
   font-family: 'Articulat CF', var(--font-body, sans-serif);
   font-size: 13px;
-  line-height: 1.45;
-  color: rgba(244, 250, 252, 0.95);
+  line-height: 1.5;
+  color: rgba(235, 247, 250, 0.9);
+  text-wrap: pretty;
 }
 
 .footer__main-grid {
@@ -4703,15 +4749,23 @@ footer#contact,
 
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .footer__vizhinjam-hero {
     padding: 20px 18px;
   }
 
   .footer__vizhinjam-stats {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
+  .footer__vizhinjam-stat {
+    padding: 16px 15px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 576px) {
   .footer__logo-divider {
     display: none;
   }
