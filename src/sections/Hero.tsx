@@ -89,6 +89,16 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
     )
       return;
 
+    let isCancelled = false;
+    let cleanupListeners: (() => void) | null = null;
+    let readyTimer: number | null = null;
+
+    // Eagerly kick off preloading for all hero vessels on mount/refresh
+    VESSELS.forEach((v) => {
+      const preloadImg = new Image();
+      preloadImg.src = v.imageSrc;
+    });
+
     const ctx = gsap.context(() => {
       // Ensure header is visible
       const headerEl = document.getElementById('header');
@@ -266,8 +276,9 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         playCycle(0);
       };
 
-      // Entrance sequence
+      // Entrance sequence (starts once first vessel image is loaded & decoded)
       const entranceTl = gsap.timeline({
+        paused: true,
         onComplete: () => {
           onReadyRef.current?.();
           startVesselLoop();
@@ -346,7 +357,12 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         start: 'top top',
         end: 'bottom top',
         onLeave: () => loopTlRef.current?.pause(),
-        onEnterBack: () => loopTlRef.current?.play(),
+        onEnterBack: () => {
+          if (entranceTl.progress() < 1) {
+            entranceTl.progress(1);
+          }
+          loopTlRef.current?.play();
+        },
       });
 
       // Fast-forward on quick scroll/touch
@@ -357,9 +373,43 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
       };
       window.addEventListener('wheel', handleUserScroll, { passive: true, once: true });
       window.addEventListener('touchstart', handleUserScroll, { passive: true, once: true });
+      cleanupListeners = () => {
+        window.removeEventListener('wheel', handleUserScroll);
+        window.removeEventListener('touchstart', handleUserScroll);
+      };
+
+      const startEntrance = () => {
+        if (!isCancelled && entranceTl.paused() && entranceTl.progress() === 0) {
+          entranceTl.play();
+        }
+      };
+
+      const firstImg = vessels[0].querySelector('img');
+      if (firstImg) {
+        const onImgReady = () => {
+          if (typeof firstImg.decode === 'function') {
+            firstImg.decode().catch(() => undefined).finally(startEntrance);
+          } else {
+            startEntrance();
+          }
+        };
+
+        if (firstImg.complete && firstImg.naturalWidth > 0) {
+          onImgReady();
+        } else {
+          firstImg.addEventListener('load', onImgReady, { once: true });
+          firstImg.addEventListener('error', startEntrance, { once: true });
+          readyTimer = window.setTimeout(startEntrance, 1200);
+        }
+      } else {
+        startEntrance();
+      }
     }, mainScreen);
 
     return () => {
+      isCancelled = true;
+      if (readyTimer) window.clearTimeout(readyTimer);
+      cleanupListeners?.();
       loopTlRef.current?.kill();
       ctx.revert();
     };
@@ -460,8 +510,9 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
               src={vessel.imageSrc}
               alt={vessel.alt}
               className="ships__tanker"
-              fetchPriority={idx === 0 ? 'high' : 'low'}
-              decoding="async"
+              loading="eager"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              decoding={idx === 0 ? 'sync' : 'async'}
             />
           </div>
         ))}

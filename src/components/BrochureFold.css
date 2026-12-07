@@ -18,12 +18,14 @@
   display: block;
   width: 100%;
   max-width: 1400px;
-  min-height: 800px;
-  height: 800px;
+  min-height: 700px;
+  height: clamp(700px, 86vh, 800px);
   padding: 0;
   border: 0;
   background: transparent;
+  -webkit-perspective: 2400px;
   perspective: 2400px; /* softer swing: panel edges overshoot the stage less near the nav */
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   text-align: left;
   -webkit-tap-highlight-color: transparent;
@@ -48,6 +50,7 @@
 }
 
 .fold-brochure__panel {
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   will-change: transform;
   transition: transform 1500ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -56,17 +59,31 @@
 .fold-brochure__face {
   inset: 0;
   width: 100%;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   box-shadow:
     0 8px 24px rgb(15 37 44 / 14%),
     0 2px 6px rgb(15 37 44 / 8%);
   overflow: hidden;
 }
 
+.fold-brochure__face--left,
+.fold-brochure__face--right {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
 .fold-brochure__face--back,
 .fold-brochure__face--reverse {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Prevent WebKit/Safari from bleeding reversed inside faces through the folded cover */
+@media (min-width: 1024px) {
+  .fold-brochure--step-0:not(.is-scroll-scrubbed) .fold-brochure__face--left,
+  .fold-brochure--step-0:not(.is-scroll-scrubbed) .fold-brochure__face--right {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 /* Only OUTER edges are rounded: inside edges form paper creases */
@@ -91,6 +108,8 @@
   inset: 0;
   pointer-events: none;
   z-index: 5;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 /* Subtle lighting along the folds */
@@ -250,11 +269,9 @@
   align-items: center;
   gap: 11px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.94);
   border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: 0 4px 16px rgba(5, 30, 36, 0.08);
 }
 
@@ -307,9 +324,7 @@
   gap: 7px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(0, 104, 115, 0.22);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
@@ -766,7 +781,7 @@
 
 /* Back face of Panel 3: branded cover visible when folded onto Panel 2 */
 .fold-brochure__face--back-cover {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   border-radius: 0 6px 6px 0;
   z-index: 1;
 }
@@ -1173,6 +1188,8 @@
   pointer-events: none;
   z-index: 8;
   opacity: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   background: linear-gradient(
     115deg,
     transparent 15%,
@@ -1181,6 +1198,72 @@
     transparent 82%
   );
   will-change: transform, opacity;
+}
+
+/* Compact desktop spacing for shorter laptop / MacBook viewports */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .panel-content-inside {
+    padding: 22px 22px 18px;
+  }
+
+  .inside-cover__headline {
+    font-size: 26px;
+  }
+
+  .inside-cover__desc {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+
+  .panel-content-selector {
+    padding: 26px 20px 18px;
+  }
+
+  .selector-title {
+    font-size: 28px;
+    margin: 6px 0 2px;
+  }
+
+  .selector-list {
+    gap: 5px;
+  }
+
+  .selector-item {
+    min-height: 46px;
+    padding: 8px 12px;
+  }
+
+  .details-hero {
+    height: 184px;
+  }
+
+  .details-body {
+    padding: 16px 20px 16px;
+  }
+
+  .details-headline {
+    font-size: 24px;
+    margin: 4px 0 6px;
+  }
+
+  .details-description {
+    font-size: 13.5px;
+    line-height: 1.46;
+    margin-bottom: 10px;
+  }
+
+  .details-grid {
+    gap: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .capability-card {
+    padding: 8px 10px;
+  }
+
+  .details-cta-btn {
+    height: 44px;
+  }
 }
 
 /* Closed brochure affordance */
@@ -1297,6 +1380,7 @@
     position: relative !important;
     inset: auto !important;
     height: 100% !important;
+    transform: none !important;
     backface-visibility: visible !important;
     -webkit-backface-visibility: visible !important;
     border-radius: 0 !important;

@@ -513,8 +513,8 @@ export default function BrochureFold() {
 
       const st = ScrollTrigger.create({
         trigger: stage,
-        start: 'top 65%',
-        end: 'bottom 28%',
+        start: 'top 85%',
+        end: 'bottom 10%',
         invalidateOnRefresh: true,
         onEnter: playUnfold,
         onLeave: closeFold,
@@ -522,16 +522,48 @@ export default function BrochureFold() {
         onLeaveBack: closeFold,
       });
 
+      let io: IntersectionObserver | null = null;
+      if (typeof IntersectionObserver !== 'undefined') {
+        io = new IntersectionObserver(
+          (entries) => {
+            if (
+              entries.some((entry) => entry.isIntersecting) &&
+              (tl.progress() === 0 || tl.reversed())
+            ) {
+              playUnfold();
+            }
+          },
+          { threshold: 0.12 }
+        );
+        io.observe(stage);
+      }
+
+      let refreshTimer: number | null = null;
+      const scheduleRefresh = () => {
+        if (refreshTimer) window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      };
+
       const handleLoad = () => ScrollTrigger.refresh();
       window.addEventListener('load', handleLoad);
+      document.fonts?.ready?.then(scheduleRefresh);
+
+      let ro: ResizeObserver | null = null;
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(scheduleRefresh);
+        ro.observe(document.body);
+      }
 
       const rect = stage.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.65 && rect.bottom >= window.innerHeight * 0.28) {
+      if (rect.top <= window.innerHeight * 0.85 && rect.bottom >= window.innerHeight * 0.1) {
         playUnfold();
       }
 
       return () => {
+        if (refreshTimer) window.clearTimeout(refreshTimer);
         window.removeEventListener('load', handleLoad);
+        io?.disconnect();
+        ro?.disconnect();
         st.kill();
         tl.kill();
         if (tlRef.current === tl) {
