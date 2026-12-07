@@ -410,9 +410,8 @@ export default function BrochureFold() {
       left.style.transition = 'none';
       right.style.transition = 'none';
 
-      const fit = () => 1;
-
       // Set initial 3D folded brochure state
+      stage.setAttribute('data-folded', 'true');
       gsap.set(left, { rotateY: 180, transformOrigin: 'right center' });
       gsap.set(right, { rotateY: -180, transformOrigin: 'left center' });
       if (shadow) gsap.set(shadow, { scaleX: 0.35, opacity: 0.45 });
@@ -424,25 +423,18 @@ export default function BrochureFold() {
         onComplete: () => {
           setStep(2);
           stage.classList.remove('is-scroll-scrubbed');
-          left.style.transition = '';
-          right.style.transition = '';
+          gsap.set([stage, left, right], { clearProps: 'transform' });
         },
         onReverseComplete: () => {
+          stage.setAttribute('data-folded', 'true');
           setStep(0);
           stage.classList.remove('is-scroll-scrubbed');
-          left.style.transition = '';
-          right.style.transition = '';
+          gsap.set(stage, { clearProps: 'transform' });
         },
       });
       tlRef.current = tl;
 
-      // 1. Stage scale up with dynamic viewport fit + contact shadow expansion
-      tl.fromTo(
-        stage,
-        { scale: () => fit() * 0.94 },
-        { scale: () => fit(), ease: 'power2.out', duration: 1.1 },
-        0
-      );
+      // 1. Contact shadow expansion (avoid scaling 3D stage to keep panel text razor sharp)
       if (shadow) {
         tl.to(shadow, { scaleX: 1, opacity: 0.82, ease: 'power2.out', duration: 1.1 }, 0);
       }
@@ -498,6 +490,8 @@ export default function BrochureFold() {
       }
 
       const playUnfold = () => {
+        if (!tl.isActive() && tl.progress() === 1) return;
+        stage.removeAttribute('data-folded');
         stage.classList.add('is-scroll-scrubbed');
         left.style.transition = 'none';
         right.style.transition = 'none';
@@ -505,38 +499,26 @@ export default function BrochureFold() {
       };
 
       const closeFold = () => {
+        if (!tl.isActive() && tl.progress() === 0) return;
         stage.classList.add('is-scroll-scrubbed');
         left.style.transition = 'none';
         right.style.transition = 'none';
+        if (tl.progress() === 1) {
+          gsap.set(left, { rotateY: 0 });
+          gsap.set(right, { rotateY: 0 });
+        }
         tl.reverse();
       };
 
       const st = ScrollTrigger.create({
         trigger: stage,
         start: 'top 85%',
-        end: 'bottom 10%',
-        invalidateOnRefresh: true,
+        end: 'bottom 12%',
         onEnter: playUnfold,
         onLeave: closeFold,
         onEnterBack: playUnfold,
         onLeaveBack: closeFold,
       });
-
-      let io: IntersectionObserver | null = null;
-      if (typeof IntersectionObserver !== 'undefined') {
-        io = new IntersectionObserver(
-          (entries) => {
-            if (
-              entries.some((entry) => entry.isIntersecting) &&
-              (tl.progress() === 0 || tl.reversed())
-            ) {
-              playUnfold();
-            }
-          },
-          { threshold: 0.12 }
-        );
-        io.observe(stage);
-      }
 
       let refreshTimer: number | null = null;
       const scheduleRefresh = () => {
@@ -548,22 +530,15 @@ export default function BrochureFold() {
       window.addEventListener('load', handleLoad);
       document.fonts?.ready?.then(scheduleRefresh);
 
-      let ro: ResizeObserver | null = null;
-      if (typeof ResizeObserver !== 'undefined') {
-        ro = new ResizeObserver(scheduleRefresh);
-        ro.observe(document.body);
-      }
-
       const rect = stage.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.85 && rect.bottom >= window.innerHeight * 0.1) {
+      if (rect.top <= window.innerHeight * 0.85 && rect.bottom >= window.innerHeight * 0.12) {
         playUnfold();
       }
 
       return () => {
         if (refreshTimer) window.clearTimeout(refreshTimer);
         window.removeEventListener('load', handleLoad);
-        io?.disconnect();
-        ro?.disconnect();
+        stage.removeAttribute('data-folded');
         st.kill();
         tl.kill();
         if (tlRef.current === tl) {
@@ -575,6 +550,7 @@ export default function BrochureFold() {
     // MOBILE (< 1024px): Clean fallback without 3D transforms
     mm.add('(max-width: 1023px)', () => {
       tlRef.current = null;
+      stage.removeAttribute('data-folded');
       stage.classList.remove('is-scroll-scrubbed');
       left.style.transition = '';
       right.style.transition = '';

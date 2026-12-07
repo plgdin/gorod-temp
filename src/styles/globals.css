@@ -2367,6 +2367,8 @@ button {
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.94);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .services-profile-download {
@@ -3529,6 +3531,10 @@ button {
   z-index: 10;
 }
 
+.form-row:has(.--open) {
+  z-index: 40;
+}
+
 /* --- CUSTOM MODERN ANIMATED DROPDOWN --- */
 .custom-dropdown {
   position: relative;
@@ -3711,7 +3717,8 @@ button {
 
 .custom-datepicker__popover {
   position: absolute;
-  top: calc(100% + 6px);
+  bottom: calc(100% + 6px);
+  top: auto;
   right: 0;
   width: 286px;
   max-width: calc(100vw - 48px);
@@ -4099,7 +4106,8 @@ footer#contact,
   color: rgba(244, 250, 252, 0.94);
   margin: 0;
   max-width: 58ch;
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .footer__vizhinjam-stats {
@@ -4203,6 +4211,8 @@ footer#contact,
   max-width: 500px;
   margin: 0;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Unified frosted glass fade matching About section contrast and 20px corners */

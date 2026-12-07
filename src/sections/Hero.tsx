@@ -107,16 +107,8 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
     )
       return;
 
+    let isDisposed = false;
     let cleanupListeners: (() => void) | null = null;
-    let preloadTimer: number | null = null;
-
-    const preloadRemainingVessels = () => {
-      const useMobile = window.innerWidth <= 992;
-      VESSELS.slice(1).forEach((v) => {
-        const preloadImg = new Image();
-        preloadImg.src = useMobile ? v.mobileSrc : v.imageSrc;
-      });
-    };
 
     const ctx = gsap.context(() => {
       // Ensure header is visible
@@ -176,21 +168,22 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         loopTlRef.current?.kill();
 
         const playCycle = (i: number) => {
+          if (isDisposed) return;
           const currentVessel = vessels[i];
           const currentWord = words[i];
           const nextIdx = (i + 1) % VESSELS.length;
           const nextVessel = vessels[nextIdx];
           const nextWord = words[nextIdx];
-          // Give each ship a slower, more deliberate passage across the hero.
-          const exitDuration = 2.4;
-          const nextEntryDuration = 2.4;
-          const nextEntryStart = 1.5;
+          const exitDuration = 1.65;
+          const nextEntryDuration = 1.75;
+          const nextEntryStart = 0.85;
 
           // Re-establish a known position for every vessel at the start of a
           // cycle. This prevents a previously animated vessel from retaining
           // a stale transform and appearing to be the one that flies away.
           vessels.forEach((vessel, vesselIdx) => {
             gsap.set(vessel, {
+              opacity: 1,
               x: vesselIdx === i ? 0 : -getExitDistance(),
             });
           });
@@ -289,17 +282,20 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
 
           // Keep each ship in the center long enough to register before the
           // next transition starts.
-          loopTl.to({}, { duration: 3.5 });
+          loopTl.to({}, { duration: 3.0 });
         };
 
         playCycle(0);
+        const rect = mainScreen.getBoundingClientRect();
+        if (rect.bottom <= 40) {
+          loopTlRef.current?.pause();
+        }
       };
 
       // Entrance sequence runs immediately without blocking LCP
       const entranceTl = gsap.timeline({
         onComplete: () => {
           onReadyRef.current?.();
-          preloadTimer = window.setTimeout(preloadRemainingVessels, 200);
           startVesselLoop();
         },
       });
@@ -322,7 +318,7 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
           vessels[0],
           {
             x: 0,
-            duration: 0.95,
+            duration: 0.75,
             ease: 'power3.out',
           },
           0
@@ -348,14 +344,14 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
           },
           0.05
         )
-        // 4. Initial Carrier rests in center for 3.0s before departure loop begins
-        .to({}, { duration: 3.0 });
+        // 4. Initial Carrier rests in center for 2.6s before departure loop begins
+        .to({}, { duration: 2.6 });
 
       // Pause Hero carousel when scrolled out of view, resume when back in view
       ScrollTrigger.create({
         trigger: mainScreen,
-        start: 'top top',
-        end: 'bottom top',
+        start: 'top bottom',
+        end: 'bottom 40px',
         onLeave: () => loopTlRef.current?.pause(),
         onEnterBack: () => {
           if (entranceTl.progress() < 1) {
@@ -380,7 +376,7 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
     }, mainScreen);
 
     return () => {
-      if (preloadTimer) window.clearTimeout(preloadTimer);
+      isDisposed = true;
       cleanupListeners?.();
       loopTlRef.current?.kill();
       ctx.revert();
@@ -486,7 +482,7 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
               height={vessel.height}
               alt={vessel.alt}
               className="ships__tanker"
-              loading={idx === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               fetchPriority={idx === 0 ? 'high' : 'low'}
               decoding={idx === 0 ? 'sync' : 'async'}
             />

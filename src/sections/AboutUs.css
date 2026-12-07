@@ -109,7 +109,8 @@
   margin: 0 0 14px 0;
   max-width: 60ch;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .about-lead-paragraph--secondary {
