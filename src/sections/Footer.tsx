@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <h2 className="footer__vizhinjam-title">
-              Vizhinjam — A New Frontier for Maritime Services.
+              <em>Vizhinjam</em> — A New Frontier for Maritime Services.
             </h2>
             <p className="footer__vizhinjam-subtitle">
               Positioned for the next wave of offshore marine services.

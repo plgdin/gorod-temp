@@ -622,6 +622,7 @@ export default function BrochureFold() {
 
   return (
     <section
+      id="services-brochure"
       ref={sectionRef}
       className="fold-brochure-section"
       aria-label="Interactive three-fold brochure"
@@ -959,7 +960,7 @@ export default function BrochureFold() {
                 </div>
 
                 {/* Nominate CTA */}
-                <a href="#contact" className="details-cta-btn">
+                <a href="#inquiry-form" className="details-cta-btn">
                   <span>NOMINATE NOW</span>
                   <span className="details-cta-arrow">→</span>
                 </a>

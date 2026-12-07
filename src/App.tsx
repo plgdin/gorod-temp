@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles/globals.css';
+import { smoothScrollTo } from './utils/smoothScroll';
 import { Header } from './components/Header';
 import { NavigationMenu } from './components/NavigationMenu';
 import { Hero } from './sections/Hero';
@@ -30,6 +32,7 @@ export function App() {
       smoothWheel: true,
       syncTouch: false,
       wheelMultiplier: 0.9,
+      respectReducedMotion: false,
     });
 
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
@@ -51,11 +54,9 @@ export function App() {
       const targetEl = document.querySelector(href);
       if (targetEl) {
         e.preventDefault();
-        lenis.scrollTo(targetEl as HTMLElement, {
-          offset: -70,
-          duration: 1.2,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        });
+        const offset =
+          href === '#inquiry-form' ? -100 : href === '#services-brochure' ? -96 : undefined;
+        smoothScrollTo(href, offset !== undefined ? { offset } : undefined);
       }
     };
 

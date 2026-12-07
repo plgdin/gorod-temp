@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { smoothScrollTo } from '../utils/smoothScroll';
 
 interface MenuItem {
   num: string;
@@ -11,7 +12,7 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { num: '01', label: 'HOME PAGE', align: 'right', preview: '/images/menu-home.webp', href: '#main-screen' },
   { num: '02', label: 'ABOUT US', align: 'left', preview: '/images/menu-about.webp', href: '#about' },
-  { num: '03', label: 'OUR SERVICES', align: 'right', preview: '/images/menu-cases.webp', href: '#services' },
+  { num: '03', label: 'OUR SERVICES', align: 'right', preview: '/images/menu-cases.webp', href: '#services-brochure' },
   { num: '04', label: 'CONTACT US', align: 'left', preview: '/images/menu-contact.webp', href: '#contact' },
 ];
 
@@ -45,24 +46,8 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose 
     e.stopPropagation();
     onClose();
 
-    const targetId = href.replace(/^#/, '');
-    const targetEl = document.getElementById(targetId);
-    if (!targetEl) return;
-
     window.setTimeout(() => {
-      const lenis = (
-        window as unknown as {
-          __lenis?: { scrollTo: (target: HTMLElement | number, options?: Record<string, unknown>) => void };
-        }
-      ).__lenis;
-      if (lenis && typeof lenis.scrollTo === 'function') {
-        lenis.scrollTo(targetId === 'main-screen' ? 0 : targetEl, {
-          offset: -70,
-          duration: 1.2,
-        });
-      } else {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      }
+      smoothScrollTo(href, href === '#services-brochure' ? { offset: -96 } : undefined);
     }, 40);
   };
 

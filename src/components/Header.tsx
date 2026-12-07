@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { smoothScrollTo } from '../utils/smoothScroll';
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -110,18 +111,20 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', handleActiveTrack);
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const handleSmoothScroll = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string,
+    offset?: number
+  ) => {
     e.preventDefault();
     e.stopPropagation();
-    const el = document.getElementById(targetId);
-    if (el) {
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: HTMLElement, options: Record<string, unknown>) => void } }).__lenis;
-      if (lenis && typeof lenis.scrollTo === 'function') {
-        lenis.scrollTo(el, { duration: 1.2, offset: -70 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    smoothScrollTo(targetId, offset !== undefined ? { offset } : undefined);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    smoothScrollTo('top');
   };
 
   return (
@@ -135,7 +138,12 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div className="header__top">
         <div className="header__logo">
-          <a href="/" className="logo --pc" aria-label="Gorod Marine">
+          <a
+            href="#main-screen"
+            className="logo --pc"
+            aria-label="Gorod Marine"
+            onClick={handleLogoClick}
+          >
             <img
               src="/images/gorod-marine-white.webp"
               alt="Gorod Marine"
@@ -153,9 +161,9 @@ export const Header: React.FC<HeaderProps> = ({
             About Us
           </a>
           <a
-            href="#services"
+            href="#services-brochure"
             className={`header__nav-item ${activeSection === 'services' ? '--active' : ''}`}
-            onClick={(e) => handleSmoothScroll(e, 'services')}
+            onClick={(e) => handleSmoothScroll(e, 'services-brochure', -96)}
           >
             Services
           </a>
@@ -170,9 +178,9 @@ export const Header: React.FC<HeaderProps> = ({
 
         <div className="header__actions">
           <a
-            href="#contact"
+            href="#inquiry-form"
             className="header__enquire-btn"
-            onClick={(e) => handleSmoothScroll(e, 'contact')}
+            onClick={(e) => handleSmoothScroll(e, 'inquiry-form', -100)}
           >
             <span>Nominate Now</span>
             <span className="header__enquire-arrow">→</span>
