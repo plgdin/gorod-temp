@@ -651,13 +651,6 @@ export default function BrochureFold() {
           {/* Inside Face (when unfolded to the left): Our Company Content */}
           <div className="fold-brochure__face fold-brochure__face--left panel-content-inside">
             <div className="fold-brochure__sheen fold-brochure__sheen--left" aria-hidden="true" />
-            <div className="inside-cover__top-brand">
-              <img
-                src="/images/gorod-marine-white.webp"
-                alt="Gorod Marine"
-                className="inside-cover__logo"
-              />
-            </div>
             <div className="inside-cover__eyebrow">
               <span className="inside-cover__eyebrow-text">OUR PROMISE</span>
               <span className="inside-cover__eyebrow-line" />

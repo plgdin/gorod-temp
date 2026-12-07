@@ -156,8 +156,6 @@ export const AboutUs: React.FC = () => {
               <span className="about-main-headline-italic">Across Oceans</span>
             </h2>
 
-            <div className="about-headline-divider about-anim-fade" aria-hidden="true" />
-
             <p className="about-profile-quote about-anim-fade">
               &ldquo;Respecting the legacy of the sea, Reimagining the way forward.&rdquo;
             </p>

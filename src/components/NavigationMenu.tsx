@@ -40,6 +40,32 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose 
     };
   }, [isOpen, onClose]);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onClose();
+
+    const targetId = href.replace(/^#/, '');
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    window.setTimeout(() => {
+      const lenis = (
+        window as unknown as {
+          __lenis?: { scrollTo: (target: HTMLElement | number, options?: Record<string, unknown>) => void };
+        }
+      ).__lenis;
+      if (lenis && typeof lenis.scrollTo === 'function') {
+        lenis.scrollTo(targetId === 'main-screen' ? 0 : targetEl, {
+          offset: -70,
+          duration: 1.2,
+        });
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 40);
+  };
+
   return (
     <div className={`nav-overlay ${isOpen ? '--open' : ''}`} aria-hidden={!isOpen}>
       <ul className="nav-overlay__list">
@@ -53,7 +79,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose 
               href={item.href}
               className="nav-overlay__link"
               tabIndex={isOpen ? 0 : -1}
-              onClick={() => onClose()}
+              onClick={(e) => handleNavClick(e, item.href)}
             >
               {item.label}
               <div className="nav-overlay__preview">

@@ -114,6 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
+    e.stopPropagation();
     const el = document.getElementById(targetId);
     if (el) {
       const lenis = (window as unknown as { __lenis?: { scrollTo: (target: HTMLElement, options: Record<string, unknown>) => void } }).__lenis;

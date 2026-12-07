@@ -76,19 +76,6 @@ export const Footer: React.FC = () => {
           <span>03 / CONTACT</span>
         </div>
 
-        {/* Logo + Tagline Header */}
-        <div className="footer__logo-header">
-          <div className="footer__logo-brand">
-            <img
-              src="/images/gorod-marine-white.webp"
-              alt="Gorod International Agency"
-              className="footer__logo-img"
-            />
-            <span className="footer__logo-divider" aria-hidden="true" />
-            <span className="footer__logo-tagline">International Maritime Agency</span>
-          </div>
-        </div>
-
         {/* India Presence & Vizhinjam Hero */}
         <div className="footer__vizhinjam-hero">
           <div className="footer__vizhinjam-copy">
@@ -217,7 +204,6 @@ export const Footer: React.FC = () => {
                     <div className="form-eyebrow">PORT AGENCY</div>
                     <div className="form-heading-row">
                       <h3 className="form-heading">Agency Nomination / PDA Request</h3>
-                      <span className="form-heading-accent" />
                     </div>
                     <p className="form-subheading">Fill in your port call specifications below for immediate operations turnaround.</p>
                   </div>
