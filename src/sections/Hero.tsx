@@ -10,6 +10,9 @@ export interface VesselItem {
   name: string;
   word: string;
   imageSrc: string;
+  mobileSrc: string;
+  width: number;
+  height: number;
   alt: string;
 }
 
@@ -19,6 +22,9 @@ export const VESSELS: VesselItem[] = [
     name: 'Carrier',
     word: 'CARRIERS',
     imageSrc: '/images/Gorod.webp',
+    mobileSrc: '/images/Gorod-760.webp',
+    width: 1480,
+    height: 499,
     alt: 'Gorod Container Carrier Vessel',
   },
   {
@@ -26,6 +32,9 @@ export const VESSELS: VesselItem[] = [
     name: 'Bulker',
     word: 'BULKERS',
     imageSrc: '/images/Gorod_bulker.webp',
+    mobileSrc: '/images/Gorod_bulker-760.webp',
+    width: 1480,
+    height: 494,
     alt: 'Gorod Bulk Carrier Vessel',
   },
   {
@@ -33,6 +42,9 @@ export const VESSELS: VesselItem[] = [
     name: 'Tanker',
     word: 'TANKERS',
     imageSrc: '/images/Gorod_tanker.webp',
+    mobileSrc: '/images/Gorod_tanker-760.webp',
+    width: 1480,
+    height: 493,
     alt: 'Gorod Oil Tanker Vessel',
   },
   {
@@ -40,6 +52,9 @@ export const VESSELS: VesselItem[] = [
     name: 'Cruise',
     word: 'CRUISES',
     imageSrc: '/images/Gorod_cruise.webp',
+    mobileSrc: '/images/Gorod_cruise-760.webp',
+    width: 1480,
+    height: 493,
     alt: 'Gorod Cruise Ship Vessel',
   },
 ];
@@ -62,9 +77,12 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPreloaderDone, setIsPreloaderDone] = useState(false);
   const onReadyRef = useRef(onReady);
-  onReadyRef.current = onReady;
   const onVesselChangeRef = useRef(onVesselChange);
-  onVesselChangeRef.current = onVesselChange;
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+    onVesselChangeRef.current = onVesselChange;
+  }, [onReady, onVesselChange]);
 
   useEffect(() => {
     onVesselChangeRef.current?.(VESSELS[0]);
@@ -89,15 +107,16 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
     )
       return;
 
-    let isCancelled = false;
     let cleanupListeners: (() => void) | null = null;
-    let readyTimer: number | null = null;
+    let preloadTimer: number | null = null;
 
-    // Eagerly kick off preloading for all hero vessels on mount/refresh
-    VESSELS.forEach((v) => {
-      const preloadImg = new Image();
-      preloadImg.src = v.imageSrc;
-    });
+    const preloadRemainingVessels = () => {
+      const useMobile = window.innerWidth <= 992;
+      VESSELS.slice(1).forEach((v) => {
+        const preloadImg = new Image();
+        preloadImg.src = useMobile ? v.mobileSrc : v.imageSrc;
+      });
+    };
 
     const ctx = gsap.context(() => {
       // Ensure header is visible
@@ -111,28 +130,28 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
 
       const getExitDistance = () => Math.max(window.innerWidth * 1.25, 1400);
 
-      // Initial state: Carrier starts off-screen to the left, others wait off-screen to the left
-      vessels.forEach((vessel) => {
+      // Keep Carrier partially in frame on mount for fast LCP; others wait off-screen left
+      vessels.forEach((vessel, idx) => {
         gsap.set(vessel, {
           opacity: 1,
-          x: () => -getExitDistance(),
+          x: () => (idx === 0 ? -Math.round(window.innerWidth * 0.18) : -getExitDistance()),
         });
       });
 
-      // Word reveal initial states
+      // Keep above-the-fold typography painted immediately (opacity: 1) so LCP is never blocked
       gsap.set(wordRepresenting, {
-        opacity: 0,
-        y: -28,
+        opacity: 1,
+        y: -12,
       });
 
       gsap.set([words[0], wordAcross, wordSeas], {
-        opacity: 0,
-        y: 28,
+        opacity: 1,
+        y: 12,
       });
 
       gsap.set(['.main-screen__sub-row', '.main-screen__bottom-bar'], {
-        opacity: 0,
-        y: 20,
+        opacity: 1,
+        y: 10,
       });
 
       // Words 1..N start hidden and flipped out
@@ -144,9 +163,9 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         });
       });
 
-      // Preloader active in center
+      // Preloader subtle center mark fades out fast
       gsap.set('.main-screen__preloader', {
-        opacity: 1,
+        opacity: 0.45,
         scale: 1,
       });
 
@@ -276,79 +295,60 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         playCycle(0);
       };
 
-      // Entrance sequence (starts once first vessel image is loaded & decoded)
+      // Entrance sequence runs immediately without blocking LCP
       const entranceTl = gsap.timeline({
-        paused: true,
         onComplete: () => {
           onReadyRef.current?.();
+          preloadTimer = window.setTimeout(preloadRemainingVessels, 200);
           startVesselLoop();
         },
       });
 
       entranceTl
-        // 1. Compass rotates
-        .to(
-          '.main-screen__preloader-center',
-          {
-            rotateZ: 45,
-            scale: 1.05,
-            duration: 1.2,
-            ease: 'sine.inOut',
-          },
-          0
-        )
-        // 2. Preloader fades out as ship approaches
+        // 1. Preloader fades out swiftly
         .to(
           '.main-screen__preloader',
           {
             opacity: 0,
-            scale: 0.85,
-            duration: 0.6,
-            ease: 'power2.inOut',
+            scale: 0.9,
+            duration: 0.45,
+            ease: 'power2.out',
             onComplete: () => setIsPreloaderDone(true),
           },
-          0.8
+          0
         )
-        // 3. First vessel (Carrier) smoothly sails in from left into center (moving right, forward)
-        .fromTo(
+        // 2. First vessel (Carrier) smoothly glides into center
+        .to(
           vessels[0],
           {
-            x: () => -getExitDistance(),
-            opacity: 1,
-          },
-          {
             x: 0,
-            opacity: 1,
-            duration: 1.5,
+            duration: 0.95,
             ease: 'power3.out',
-            immediateRender: false,
           },
-          0.1
+          0
         )
-        // 4. Hero titles emerge to frame the vessel
+        // 3. Hero titles settle smoothly into place
         .to(
           [wordRepresenting, words[0], wordAcross, wordSeas],
           {
-            opacity: 1,
             y: 0,
-            duration: 0.7,
-            stagger: 0.06,
+            duration: 0.45,
+            stagger: 0.04,
             ease: 'power2.out',
           },
-          0.45
+          0
         )
         .to(
           ['.main-screen__sub-row', '.main-screen__bottom-bar'],
           {
-            opacity: 1,
             y: 0,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.45,
+            stagger: 0.05,
             ease: 'power2.out',
           },
-          0.65
+          0.05
         )
-        // 5. Initial Carrier rests in center for 3.0s before departure loop begins
+        // 4. Initial Carrier rests in center for 3.0s before departure loop begins
         .to({}, { duration: 3.0 });
 
       // Pause Hero carousel when scrolled out of view, resume when back in view
@@ -377,38 +377,10 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
         window.removeEventListener('wheel', handleUserScroll);
         window.removeEventListener('touchstart', handleUserScroll);
       };
-
-      const startEntrance = () => {
-        if (!isCancelled && entranceTl.paused() && entranceTl.progress() === 0) {
-          entranceTl.play();
-        }
-      };
-
-      const firstImg = vessels[0].querySelector('img');
-      if (firstImg) {
-        const onImgReady = () => {
-          if (typeof firstImg.decode === 'function') {
-            firstImg.decode().catch(() => undefined).finally(startEntrance);
-          } else {
-            startEntrance();
-          }
-        };
-
-        if (firstImg.complete && firstImg.naturalWidth > 0) {
-          onImgReady();
-        } else {
-          firstImg.addEventListener('load', onImgReady, { once: true });
-          firstImg.addEventListener('error', startEntrance, { once: true });
-          readyTimer = window.setTimeout(startEntrance, 1200);
-        }
-      } else {
-        startEntrance();
-      }
     }, mainScreen);
 
     return () => {
-      isCancelled = true;
-      if (readyTimer) window.clearTimeout(readyTimer);
+      if (preloadTimer) window.clearTimeout(preloadTimer);
       cleanupListeners?.();
       loopTlRef.current?.kill();
       ctx.revert();
@@ -508,10 +480,14 @@ export const Hero: React.FC<HeroProps> = ({ onReady, onVesselChange }) => {
           >
             <img
               src={vessel.imageSrc}
+              srcSet={`${vessel.mobileSrc} 760w, ${vessel.imageSrc} 1480w`}
+              sizes="(max-width: 992px) 86vw, min(78vw, 1480px)"
+              width={vessel.width}
+              height={vessel.height}
               alt={vessel.alt}
               className="ships__tanker"
-              loading="eager"
-              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
               decoding={idx === 0 ? 'sync' : 'async'}
             />
           </div>

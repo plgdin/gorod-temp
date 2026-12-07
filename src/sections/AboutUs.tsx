@@ -175,6 +175,8 @@ export const AboutUs: React.FC = () => {
               <img
                 src="/images/about-vessel-port.webp"
                 alt="Gorod Marine commercial container ship berthed at deep-water seaport terminal"
+                width={1200}
+                height={805}
                 className="about-vessel-photo"
                 loading="lazy"
                 decoding="async"

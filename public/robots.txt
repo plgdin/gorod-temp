@@ -1,5 +1,32 @@
+# Gorod Marine — Crawler Policy
+# LLM Profile: https://gorodmarine.com/llms.txt
+
 User-agent: *
 Allow: /
 
-Sitemap: https://gorodmarine.com/sitemap.xml
+# Search & AI Answer Crawlers
+User-agent: Googlebot
+Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://gorodmarine.com/sitemap.xml

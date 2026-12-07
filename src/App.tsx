@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import gsap from 'gsap';
@@ -6,12 +6,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles/globals.css';
 import { smoothScrollTo } from './utils/smoothScroll';
 import { Header } from './components/Header';
-import { NavigationMenu } from './components/NavigationMenu';
 import { Hero } from './sections/Hero';
-import { AboutUs } from './sections/AboutUs';
-import { Services } from './sections/Services';
-import { Footer } from './sections/Footer';
 import { OceanBackground } from './components/OceanBackground';
+
+const NavigationMenu = lazy(() =>
+  import('./components/NavigationMenu').then((m) => ({ default: m.NavigationMenu }))
+);
+const AboutUs = lazy(() =>
+  import('./sections/AboutUs').then((m) => ({ default: m.AboutUs }))
+);
+const Services = lazy(() =>
+  import('./sections/Services').then((m) => ({ default: m.Services }))
+);
+const Footer = lazy(() =>
+  import('./sections/Footer').then((m) => ({ default: m.Footer }))
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +71,15 @@ export function App() {
 
     document.addEventListener('click', handleAnchorClick);
 
+    const warmTimer = globalThis.setTimeout(() => {
+      void import('./sections/AboutUs');
+      void import('./sections/Services');
+      void import('./sections/Footer');
+      void import('./components/NavigationMenu');
+    }, 300);
+
     return () => {
+      globalThis.clearTimeout(warmTimer);
       cancelAnimationFrame(rafId);
       document.removeEventListener('click', handleAnchorClick);
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
@@ -79,18 +96,26 @@ export function App() {
         isLightSection={false}
         isReady={isHeroReady}
       />
-      <NavigationMenu
-        isOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <NavigationMenu
+          isOpen={menuOpen}
+          onClose={() => setMenuOpen(false)}
+        />
+      </Suspense>
 
       <main>
         <Hero onReady={handleHeroReady} />
-        <AboutUs />
-        <Services />
+        <Suspense fallback={<section id="about" style={{ minHeight: '80vh' }} />}>
+          <AboutUs />
+        </Suspense>
+        <Suspense fallback={<section id="services" style={{ minHeight: '90vh' }} />}>
+          <Services />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={<footer id="contact" style={{ minHeight: '60vh' }} />}>
+        <Footer />
+      </Suspense>
     </>
   );
 }

@@ -68,7 +68,12 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose 
             >
               {item.label}
               <div className="nav-overlay__preview">
-                <img src={item.preview} alt={item.label} />
+                <img
+                  src={item.preview}
+                  alt={item.label}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </a>
             {item.align === 'right' && <span className="nav-overlay__num">{item.num}</span>}

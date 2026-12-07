@@ -1,18 +1,19 @@
 import React, { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 
 interface SectionSlice {
   id: number;
   base: string;
+  mobile: string;
   hd: string;
 }
 
-// 4 high-resolution 1920x1080 background sections
+// 4 high-resolution 1920x1080 background sections with 960w mobile variants
 const SECTIONS: SectionSlice[] = [
-  { id: 1, base: '/images/sections1.webp', hd: '/images/sections1.webp' },
-  { id: 2, base: '/images/sections2.webp', hd: '/images/sections2.webp' },
-  { id: 3, base: '/images/sections3.webp', hd: '/images/sections3.webp' },
-  { id: 4, base: '/images/sections4.webp', hd: '/images/sections4.webp' },
+  { id: 1, base: '/images/sections1.webp', mobile: '/images/sections1-960.webp', hd: '/images/sections1.webp' },
+  { id: 2, base: '/images/sections2.webp', mobile: '/images/sections2-960.webp', hd: '/images/sections2.webp' },
+  { id: 3, base: '/images/sections3.webp', mobile: '/images/sections3-960.webp', hd: '/images/sections3.webp' },
+  { id: 4, base: '/images/sections4.webp', mobile: '/images/sections4-960.webp', hd: '/images/sections4.webp' },
 ];
 
 const RAW_W = 1920;
@@ -116,8 +117,38 @@ export const OceanBackground: React.FC = () => {
     });
     resizeObserver.observe(document.body);
 
+    // Warm lower background slices after initial paint/idle so scrolling stays seamless
+    let idleHandle: number | null = null;
+    let fallbackTimer: number | null = null;
+    const warmLowerSlices = () => {
+      const useMobile = window.innerWidth <= 960;
+      SECTIONS.slice(1).forEach((sec) => {
+        const img = new Image();
+        img.src = useMobile ? sec.mobile : sec.hd;
+      });
+    };
+
+    const scheduleWarm = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(warmLowerSlices, { timeout: 2500 });
+      } else {
+        fallbackTimer = globalThis.setTimeout(warmLowerSlices, 1500);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleWarm();
+    } else {
+      window.addEventListener('load', scheduleWarm, { once: true });
+    }
+
     return () => {
       if (pollInterval) clearInterval(pollInterval);
+      if (idleHandle !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (fallbackTimer !== null) clearTimeout(fallbackTimer);
+      window.removeEventListener('load', scheduleWarm);
       window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('resize', updateSizing);
       resizeObserver.disconnect();
@@ -140,13 +171,21 @@ export const OceanBackground: React.FC = () => {
             className={`ocean-slice-wrap ocean-slice-${sec.id}`}
           >
             <picture>
-              <source srcSet={sec.hd} type="image/webp" />
+              <source
+                srcSet={`${sec.mobile} 960w, ${sec.hd} 1920w`}
+                sizes="100vw"
+                type="image/webp"
+              />
               <img
                 src={sec.base}
+                srcSet={`${sec.mobile} 960w, ${sec.hd} 1920w`}
+                sizes="100vw"
+                width={RAW_W}
+                height={RAW_H}
                 alt=""
                 className="ocean-slice-img"
-                loading="eager"
-                decoding="async"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding={idx === 0 ? 'sync' : 'async'}
                 fetchPriority={idx === 0 ? 'high' : 'low'}
               />
             </picture>

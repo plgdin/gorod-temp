@@ -1,32 +1,41 @@
 # Gorod Marine (Gorod International Agency Pvt Ltd)
 
-> Gorod Marine is an Indian maritime agency and multimodal logistics company providing 24/7 port agency, protecting agency, vessel husbandry, bunkering, cargo operations, and shore-side operational support across major commercial Indian deep-sea ports, with a strategic operational base at Vizhinjam International Seaport, Kerala.
+> Gorod Marine is the marine services division of Gorod International Agency Pvt Ltd, providing 24/7 full port agency, protecting agency, vessel husbandry, bunkering, cargo operations, maritime technology, and shore-side operational support across major commercial Indian deep-sea ports, anchored by an operational base at Vizhinjam International Seaport, Kerala.
 
 ## Key Facts
 
+- **Brand Name**: Gorod Marine
 - **Legal Entity**: Gorod International Agency Pvt Ltd
-- **Brand**: Gorod Marine
 - **Website**: https://gorodmarine.com/
 - **Email**: info@gorodmarine.com
-- **Phone**: +0471-3191914
+- **Phone**: +91-471-3191914 (0471-3191914)
 - **Regional Office**: 508/1-8, Block No: 29, Seaport-Airport Road, Thiruvallam, Thiruvananthapuram - 695527, Kerala, India
-- **Experience**: 20+ years, 1,000+ vessels attended, 10+ Indian ports covered, 24/7 dispatch desk
+- **Heritage**: Rooted in experienced maritime professionals from Fujairah, UAE, combining operational legacy with digital capabilities
+- **Track Record**: 20+ years experience, 1,000+ vessels attended, 10+ Indian ports covered, 24/7 dispatch desk
 
 ## Strategic Vizhinjam Operational Base
 
-- **Proximity**: 10 NM from the International East-West Shipping Route Corridor
-- **Natural Depth**: Approximately 20M+ natural deepwater characteristics
-- **Anchorage**: 22M outer anchorage depth listed by Kerala Maritime Board
+- **Corridor Proximity**: 10 NM from the International East–West Shipping Route Corridor
+- **Natural Water Depth**: Approximately 20M+ natural deepwater characteristics
+- **Anchorage Depth**: 22M outer anchorage depth listed by Kerala Maritime Board
+
+## Vessel Types Represented
+
+- Container Carriers
+- Bulk Carriers (Bulkers)
+- Oil & Chemical Tankers
+- Cruise Ships
 
 ## Core Maritime Services
 
-1. **Port Agency**: Full port agency, protecting agency, berth coordination, customs & port clearances, inward/outward harbor formalities, and Proforma Disbursement Account (PDA) management.
-2. **Crew & Welfare**: Shore passes, visa/immigration clearances, crew sign-on/sign-off transfers, Cash to Master (CTM), hotel accommodation, and 24/7 emergency medical coordination.
-3. **Cargo Operations**: Stevedoring supervision, loading/discharge monitoring, hold inspections, draught surveys, and terminal coordination for tankers, bulkers, and container carriers.
-4. **Vessel Support**: Provisions, bonded stores, fresh water supply, spare parts clearance & delivery, and hull/underwater inspection scheduling.
-5. **Documentation & Liaison**: Customs manifest filing, port health & MMD clearances, Bill of Lading coordination, and local authority liaison.
-6. **Bunkering**: Bunker call coordination, stem scheduling, surveyor liaison, and anchorage/berth bunker attendance.
-7. **Technical Assistance**: Dry-dock & repair liaison, underwater hull cleaning, diving inspections, and marine engineering/bridge electronics support.
+1. **Port Agency**: Full port agency, protecting agency, berth coordination, customs, immigration & port health clearances, harbour authority liaison, and Proforma Disbursement Account (PDA) management.
+2. **Crew & Welfare**: Shore passes, visa/immigration formalities, sign-on/sign-off crew transfers, Cash to Master (CTM), hotel accommodation, and 24/7 medical coordination.
+3. **Vessel Support**: Provisions & bonded stores, fresh water supply, spare parts customs clearance & delivery, launch services, and garbage/sludge disposal coordination.
+4. **Maritime Technology**: Digital port call tracking, real-time milestone updates, transparent PDA reporting, and in-house operational workflows.
+5. **Bunkering**: Bunker stem coordination, barge/surveyor liaison, quantity/quality monitoring, and berth or anchorage bunkering attendance.
+6. **Cargo Operations**: Stevedoring supervision, loading/discharge monitoring, hold inspections, draught surveys, and terminal coordination.
+7. **Technical Assistance**: Dry-dock & repair liaison, underwater hull cleaning, diving inspections, and bridge/marine engineering support.
+8. **Documentation & Liaison**: Customs manifest filing, MMD & port health clearances, Bill of Lading coordination, and regulatory compliance.
 
 ## Indian Ports Covered
 
@@ -37,15 +46,19 @@
 - Visakhapatnam
 - Mundra
 - Kandla
+- Kolkata / Haldia
+- Mormugao
 - New Mangalore
 - Tuticorin
 - Ennore
 - Krishnapatnam
 - Paradip
 
-## Resources
+## Key Sections & Resources
 
 - [Main Website](https://gorodmarine.com/)
+- [About Gorod Marine](https://gorodmarine.com/#about)
+- [Services & Interactive Brochure](https://gorodmarine.com/#services-brochure)
+- [Port Agency Nomination / PDA Form](https://gorodmarine.com/#inquiry-form)
 - [Company Profile (PDF)](https://gorodmarine.com/Gorod-Marine-Company-Profile.pdf)
 - [XML Sitemap](https://gorodmarine.com/sitemap.xml)
-

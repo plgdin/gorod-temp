@@ -792,6 +792,10 @@ export default function BrochureFold() {
                 <img
                   src="/images/gorod-marine-teal.webp"
                   alt="Gorod Marine"
+                  width={120}
+                  height={58}
+                  loading="lazy"
+                  decoding="async"
                   className="panel-cover__logo-img"
                 />
               </a>
@@ -909,7 +913,7 @@ export default function BrochureFold() {
                   src={currentService.image}
                   alt={currentService.title}
                   className="details-hero__img"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
                 <div className="details-hero__overlay" />
@@ -975,6 +979,10 @@ export default function BrochureFold() {
                 <img
                   src="/images/gorod-marine-teal.webp"
                   alt="Gorod Marine"
+                  width={120}
+                  height={58}
+                  loading="lazy"
+                  decoding="async"
                   className="panel-cover__logo-img"
                 />
               </a>

@@ -145,8 +145,12 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={handleLogoClick}
           >
             <img
-              src="/images/gorod-marine-white.webp"
+              src="/images/gorod-marine-white-400.webp"
               alt="Gorod Marine"
+              width={108}
+              height={52}
+              fetchPriority="high"
+              decoding="async"
               className="logo-img logo-img--white"
             />
           </a>

@@ -9,6 +9,15 @@
       name="description"
       content="Gorod Marine (Gorod International Agency Pvt Ltd) provides 24/7 Full Port Agency, Protecting Agency, Vessel Husbandry, Bunkering, and Maritime Logistics across Vizhinjam and Indian ports."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="Gorod Marine — Gorod International Agency Pvt Ltd" />
+    <meta
+      name="keywords"
+      content="Gorod Marine, port agency India, Vizhinjam port agent, protecting agency, vessel husbandry, bunkering India, ship supply Kerala, PDA coordination, maritime logistics India"
+    />
     <link rel="canonical" href="https://gorodmarine.com/" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Gorod Marine LLM Profile" />
     <link rel="icon" type="image/webp" href="/icons/favicon.webp" />
@@ -16,34 +25,76 @@
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Gorod Marine" />
-    <meta property="og:title" content="Gorod Marine — Port Agency & Maritime Logistics in India" />
+    <meta property="og:title" content="Gorod Marine — Port Agency &amp; Maritime Logistics in India" />
     <meta
       property="og:description"
       content="24/7 port agency, vessel husbandry, bunkering, and PDA coordination across Vizhinjam and commercial Indian deep-sea ports."
     />
     <meta property="og:url" content="https://gorodmarine.com/" />
     <meta property="og:image" content="https://gorodmarine.com/images/about-vessel-port.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="805" />
+    <meta
+      property="og:image:alt"
+      content="Gorod Marine commercial vessel berthed at deep-water seaport terminal"
+    />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Gorod Marine — Port Agency & Maritime Logistics in India" />
+    <meta name="twitter:title" content="Gorod Marine — Port Agency &amp; Maritime Logistics in India" />
     <meta
       name="twitter:description"
       content="24/7 port agency, vessel husbandry, bunkering, and PDA coordination across Vizhinjam and Indian ports."
     />
     <meta name="twitter:image" content="https://gorodmarine.com/images/about-vessel-port.webp" />
+    <meta
+      name="twitter:image:alt"
+      content="Gorod Marine commercial vessel berthed at deep-water seaport terminal"
+    />
 
     <!-- Preload critical LCP assets -->
-    <link rel="preload" as="image" href="/images/Gorod.webp" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/sections1.webp" type="image/webp" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/DrukWideMedium.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/sections1.webp"
+      imagesrcset="/images/sections1-960.webp 960w, /images/sections1.webp 1920w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/Gorod.webp"
+      imagesrcset="/images/Gorod-760.webp 760w, /images/Gorod.webp 1480w"
+      imagesizes="(max-width: 992px) 86vw, min(78vw, 1480px)"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
-    <!-- Fonts -->
+    <!-- Non-blocking fallback web fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -51,14 +102,16 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": ["Organization", "LocalBusiness"],
             "@id": "https://gorodmarine.com/#organization",
             "name": "Gorod Marine",
             "legalName": "Gorod International Agency Pvt Ltd",
             "url": "https://gorodmarine.com/",
             "logo": "https://gorodmarine.com/images/gorod-marine-teal.webp",
+            "image": "https://gorodmarine.com/images/about-vessel-port.webp",
+            "description": "24/7 port agency, protecting agency, vessel husbandry, bunkering, cargo operations, and maritime logistics across Vizhinjam and Indian ports.",
             "email": "info@gorodmarine.com",
-            "telephone": "+0471-3191914",
+            "telephone": "+91-471-3191914",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "508/1-8, Block No: 29, Seaport-Airport Road, Thiruvallam",
@@ -67,13 +120,57 @@
               "postalCode": "695527",
               "addressCountry": "IN"
             },
-            "areaServed": "India"
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 8.4317,
+              "longitude": 76.9532
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              }
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-471-3191914",
+              "email": "info@gorodmarine.com",
+              "contactType": "customer service",
+              "areaServed": "IN",
+              "availableLanguage": ["en"]
+            },
+            "areaServed": "India",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Maritime & Port Agency Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Port Agency" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Crew & Welfare" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vessel Support" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maritime Technology" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bunkering" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cargo Operations" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technical Assistance" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Documentation & Liaison" } }
+              ]
+            }
           },
           {
             "@type": "WebSite",
             "@id": "https://gorodmarine.com/#website",
             "url": "https://gorodmarine.com/",
             "name": "Gorod Marine",
+            "inLanguage": "en",
             "publisher": {
               "@id": "https://gorodmarine.com/#organization"
             }
